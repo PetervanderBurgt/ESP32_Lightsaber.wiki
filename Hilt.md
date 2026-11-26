@@ -1,7 +1,7 @@
 # Welcome to the ESP32 Lightsaber Hilt Building chapter
 
-[Back to Home](../Home.md)
+[Back to Home](./Home)
 
 ## Software
-- [Electrical](Hilt-electrical.md)
-- [Mechanical](Hilt-mechanical.md)
+- [Electrical](./Hilt-electrical)
+- [Mechanical](./Hilt-mechanical)

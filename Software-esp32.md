@@ -1,4 +1,5 @@
 # ESP32 Lightsaber --- Firmware Installation
+[Back to Software](./Software)
 
 Use this guide to install the precompiled firmware for the **ESP32
 Lightsaber** project. The firmware is provided as a binary file in the
