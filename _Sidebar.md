@@ -1,4 +1,4 @@
-1. [Home](./Home.mdHome.md)
+1. [Home](./Home.md)
     1. [Build_lightsaber]()
         1. [Software](./Lightsaber-build/Software.md)
            1. [ESP32](./Lightsaber-build/Software-esp32.md)
