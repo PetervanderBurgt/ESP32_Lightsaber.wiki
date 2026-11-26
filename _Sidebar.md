@@ -1,7 +1,14 @@
-1. Main page
-    1. Subpage
-        1. Nested subpage
-        2. Another nested subpage
-    2. Another subpage
-2. Second main page
-    1. Subpage
+1. [Home](./Home.mdHome.md)
+    1. [Build_lightsaber]()
+        1. [Software](./Lightsaber-build/Software.md)
+           1. [ESP32](./Lightsaber-build/Software-esp32.md)
+           1. [SD-card](./Lightsaber-build/Software-sdcard.md)
+        2. [Blade](./Lightsaber-build/Blade.md)
+           1. [Electrical](./Lightsaber-build/Blade-electrical.md)
+           1. [Mechanical](./Lightsaber-build/Blade-mechanical.md)
+        3. [Hilt](./Lightsaber-build/Hilt.md)
+           1. [Electrical](./Lightsaber-build/Hilt-electrical.md)
+           1. [Mechanical](./Lightsaber-build/Hilt-mechanical.md)
+    2. [Using_lightsaber]()
+        1. [Controls](./Lightsaber-usage/Using-controls.md)
+        2. [Storage](./Lightsaber-usage/Using-storage.md)

@@ -3,5 +3,5 @@
 [Back to Home](../Home.md)
 
 ## Software
-- [Electrical](Hilt-electronical.md)
+- [Electrical](Hilt-electrical.md)
 - [Mechanical](Hilt-mechanical.md)
