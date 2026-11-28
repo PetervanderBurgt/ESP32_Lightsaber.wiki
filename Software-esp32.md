@@ -233,6 +233,94 @@ transfer is unreliable, try `115200`.
 Wait until esptool reports that writing and verification have completed
 successfully. Do not disconnect the board while it is flashing.
 
+## 5. Install the LittleFS uploader
+
+The ESP32 Lightsaber project also includes a web interface called SaberWeb.html. This website is stored in the ESP32's LittleFS filesystem, separate from the firmware.
+You must upload the website files separately after flashing the firmware.
+
+**Install the LittleFS uploader plugin**
+
+The uploader allows Arduino IDE to transfer files from a local data folder to the ESP32's LittleFS filesystem.
+
+1. Close Arduino IDE.
+1. Open the ESP32 LittleFS uploader GitHub repository: `https://github.com/lorol/arduino-esp32littlefs-plugin`
+1. Download the latest compatible release from the repository's Releases page: `https://github.com/lorol/arduino-esp32littlefs-plugin/releases`
+1. Extract the downloaded archive.
+1. Locate the ESP32FS folder.
+1. Copy the complete ESP32FS folder into your Arduino sketchbook's tools directory.
+
+The directory structure should look like this:
+
+**Windows:**
+```
+Documents/
+└── Arduino/
+    └── tools/
+        └── ESP32FS/
+            └── tool/
+                └── esp32littlefs.jar
+```
+**macOS / Linux:**
+```
+~/Arduino/
+└── tools/
+    └── ESP32FS/
+        └── tool/
+            └── esp32littlefs.jar
+```
+If the tools directory does not exist, create it.
+
+7. Start Arduino IDE again.
+
+**Note:** This is the legacy Arduino IDE 1.x-style uploader plugin. If you are using Arduino IDE 2.x, use a compatible LittleFS uploader extension/tool instead. The legacy plugin does not automatically appear in Arduino IDE 2.x.
+
+## 6. Upload the SaberWeb website to LittleFS
+
+After installing the uploader, you can upload the website files to your ESP32.
+
+**Prepare the website files**
+
+1. Open the ESP32 Lightsaber Arduino sketch directory.
+1. Create a folder named data next to the .ino file, if it does not already exist.
+1. Place SaberWeb.html inside this folder.
+
+Your directory structure should look like this:
+
+```
+ESP32_Lightsaber_tasks/
+├── ESP32_Lightsaber_tasks.ino
+└── data/
+    └── SaberWeb.html
+```
+Make sure the filename and capitalization are correct.
+
+**Upload the filesystem**
+
+1. Connect the ESP32 to your computer using USB.
+1. Open the ESP32 Lightsaber sketch in Arduino IDE.
+1. Select the correct ESP32 board under Tools → Board.
+1. Select the correct serial port under Tools → Port.
+1. Make sure the selected partition scheme supports LittleFS and provides enough filesystem space for the website.
+1. Close Serial Monitor if it is open.
+1. Select Tools → ESP32 Sketch Data Upload.
+1. Wait for the uploader to finish.
+
+The contents of the data folder will now be uploaded to the ESP32's LittleFS filesystem.
+
+**Important:** Uploading LittleFS data is a separate operation from flashing firmware. Both steps are required for a complete installation. Uploading LittleFS also replaces the existing filesystem contents, so any previously stored files will be overwritten.
+
+**Updating the website**
+
+If a newer version of SaberWeb.html is released:
+
+1. Replace the existing SaberWeb.html in the data folder.
+1. Connect the ESP32.
+1. Open the project in Arduino IDE.
+1. Select Tools → ESP32 Sketch Data Upload.
+1. Wait for the upload to finish.
+
+You do not need to flash the firmware again if only the website has changed and the filesystem layout remains compatible.
+
 ## 5. Restart the ESP32
 
 1.  Wait for esptool to finish and report success.
