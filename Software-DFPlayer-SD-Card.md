@@ -112,4 +112,4 @@ The sounds and this procedure are based on the FX-SaberOS project:
 
 ---
 
-Previous: [Software: ESP32](Software-ESP32) · Next: [Software: MPU6050 Calibration](Software-MPU-Calibration)
+Previous: [Software: MPU6050 Calibration](Software-MPU-Calibration) · Next: [Software: ESP32](Software-ESP32)
