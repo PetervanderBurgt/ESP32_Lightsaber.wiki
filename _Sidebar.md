@@ -11,6 +11,7 @@
 - Software
   - [ESP32](Software-ESP32)
   - [DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)
+  - [MPU6050 Calibration](Software-MPU-Calibration)
 - Hilt
   - [Electrical](Hilt-Electrical)
   - [Mechanical](Hilt-Mechanical)

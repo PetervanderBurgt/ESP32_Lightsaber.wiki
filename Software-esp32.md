@@ -6,8 +6,10 @@ There are two ways to get the firmware onto the ESP32:
 
 | | Option A: precompiled firmware | Option B: build from source |
 | --- | --- | --- |
-| For | Most builders | Modifying or developing the code |
+| For | Trying the saber quickly | A proper build, calibration, or modifying the code |
 | Needs | `esptool` and the release `.bin` file | Arduino IDE and libraries |
+| Your own MPU6050 calibration | No, the offsets of the author's sensor are used | Yes, see [MPU6050 Calibration](Software-MPU-Calibration) |
+| Settings web page | Needs a separate LittleFS upload | Uploaded with the Arduino IDE |
 | Section | [Option A](#option-a-flash-the-precompiled-firmware) | [Option B](#option-b-build-from-source-with-arduino-ide) |
 
 > **This guide is for the original ESP32 (ESP32-WROOM-32)**, originally created for the Wemos D1 Mini ESP32. Do not assume that the same binary or flash command works for other ESP32 variants.
@@ -41,7 +43,7 @@ Always check the release notes in case a release uses a different layout.
 
 <!-- CHECK: does the merged binary include the LittleFS web page? If not, add a littlefs.bin to the release and document its flash offset here. -->
 
-> **Settings web page:** the merged binary contains the firmware. Unless the release notes say otherwise, the settings web page is stored in LittleFS and needs a separate upload. See [Upload the web page](#upload-the-web-page-littlefs).
+> **Settings web page:** the merged binary contains the firmware only. Unless the release notes say otherwise, the settings web page lives in LittleFS and needs a separate upload, which is described in [B5](#b5-upload-the-web-page-littlefs).
 
 ### A2. Install or locate esptool
 
@@ -118,25 +120,23 @@ If the transfer is unreliable, lower the baud rate to `115200`. Keep `0x0` as th
 
 ### A5. Restart
 
-Disconnect and reconnect the USB cable, or press the **EN/RESET** button. The new firmware starts.
+Disconnect and reconnect the USB cable, or press the **EN/RESET** button. The new firmware starts. Continue with [Check that it works](#check-that-it-works).
 
 ## Option B: build from source with Arduino IDE
 
+Use this route if you want to calibrate your own MPU6050, change settings in `pinConfig.h`, or modify the code.
+
 ### B1. Install the tools and libraries
 
-All libraries can be installed from within the Arduino IDE using **Tools → Manage Libraries**.
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software) (version 2.x).
+2. Open **File → Preferences** and add this URL to **Additional boards manager URLs**:
 
-First, install the ESP32 board package:
+   ```text
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   ```
 
-1. Open **File → Preferences**.
-2. Add the following URL under **Additional boards manager URLs**:
-
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-
-3. Open **Tools → Board → Boards Manager**.
-4. Search for `esp32` and install **esp32 by Espressif Systems**, version **3.2.0**.
-
-Install the following libraries using the Library Manager:
+3. Open **Tools → Board → Boards Manager**, search for `esp32` by Espressif Systems and install the version in the table below.
+4. Open **Sketch → Include Library → Manage Libraries** and install the libraries in the table. Use the versions listed, because newer versions may behave differently.
 
 | Software / library | Version |
 | ------------------ | ------- |
@@ -151,125 +151,82 @@ Install the following libraries using the Library Manager:
 | Async TCP (ESP32Async) | 3.3.8 |
 | LittleFS | 3.3.12 |
 
-**Board selection**
-
-The project has been tested with a Wemos D1 Mini ESP32 based on the ESP32-WROOM-32.
-
-Select the corresponding Wemos D1 Mini ESP32 board if available. Otherwise, select the compatible **ESP32 Dev Module** profile.
-
-Make sure the selected board profile matches your actual hardware.
-
 ### B2. Get the code
 
-1. Open the [ESP32_Lightsaber GitHub repository](https://github.com/PetervanderBurgt/ESP32_Lightsaber).
-2. Click **Code → Download ZIP**, or clone the repository:
+1. Download the repository from GitHub (**Code → Download ZIP**) and unzip it, or clone it:
 
    ```bash
    git clone https://github.com/PetervanderBurgt/ESP32_Lightsaber.git
    ```
 
-3. Extract the ZIP file if you downloaded it.
-4. Open the `ESP32_Lightsaber_tasks` folder.
-5. Open the main `.ino` sketch in Arduino IDE.
+2. In the Arduino IDE choose **File → Open** and open `ESP32_Lightsaber_tasks/ESP32_Lightsaber_tasks.ino`.
 
-Keep all source files together in the `ESP32_Lightsaber_tasks` folder.
+The other `.h` and `.cpp` files in that folder open as tabs. Keep the folder name and the `.ino` name the same.
 
-### B3. Pin mapping
+### B3. Check the configuration
 
-The pin mapping is defined in `pinConfig.h` and is intended for the Wemos D1 Mini ESP32 / ESP32-WROOM-32 configuration. It can be used for soldering, however, the PCB is recommended.
+Open `pinConfig.h`. For a standard build most values are right, but check:
 
-| ESP32 GPIO | Function |
-| ---------- | -------- |
-| GPIO 5 | Main blade LED data output |
-| GPIO 27 | Crystal LED data output |
-| GPIO 16 | DFPlayer Mini RX |
-| GPIO 17 | DFPlayer Mini TX |
-| GPIO 32 | Main button |
-| GPIO 25 | Secondary button |
-| GPIO 23 | Main button red LED |
-| GPIO 19 | Main button green LED |
-| GPIO 18 | Main button blue LED |
-| GPIO 13 | Secondary button red LED |
-| GPIO 33 | Secondary button green LED |
-| GPIO 26 | Secondary button blue LED |
-| GPIO 4 | MPU6050 interrupt |
-
-**Important:** GPIO numbers refer to the ESP32 GPIO pins, not necessarily the labels printed on the board.
-
-Refer to the [Allowed ESP32 pins diagram](https://github.com/PetervanderBurgt/ESP32_Lightsaber/blob/main/Allowed%20ESP32%20pins.png) before connecting anything.
-
-The complete pin definitions can be found in `ESP32_Lightsaber_tasks/pinConfig.h`.
+- The pins, if your wiring differs. See [Software Architecture](Software-Architecture#hardware-interface) for the list and [Allowed ESP32 pins](https://github.com/PetervanderBurgt/ESP32_Lightsaber/blob/main/Allowed%20ESP32%20pins.png).
+- `NUM_LEDS` and `BRIGHTNESS`, to match your blade.
+- The six **MPU offsets**. These must be measured on your sensor, see [MPU6050 Calibration](Software-MPU-Calibration). You can leave the defaults for a first test.
+- `DISABLE_PRINT`. Leave it at `0` while building, so that you see debug output in the Serial Monitor.
 
 ### B4. Upload the code
 
-1. Connect the ESP32 to your computer using USB.
-2. In Arduino IDE, select the appropriate ESP32 board under **Tools → Board**.
-3. Select the correct serial port under **Tools → Port**.
-4. Open the main `ESP32_Lightsaber_tasks` sketch.
-5. Click **Verify** to compile the code.
-6. Click **Upload** to flash the firmware to the ESP32.
+1. Connect the ESP32 with a USB data cable.
+2. Under **Tools → Board** select your board. The **ESP32 Dev Module** works for ESP32-WROOM-32 boards.
+3. Under **Tools → Port** select the serial port of the ESP32.
+4. Under **Tools → Partition Scheme** choose a scheme that includes a SPIFFS/LittleFS data partition. The default scheme does. Do not choose one with "No FS", otherwise the web page cannot be stored.
+5. Close any open Serial Monitor.
+6. Click **Upload**.
+7. When you see `Connecting...`, hold the **BOOT** button if the upload does not start by itself.
 
-If the upload does not start automatically, hold the ESP32 BOOT button while the upload process starts. Release it once uploading begins.
+### B5. Upload the web page (LittleFS)
 
-#### Upload the web page (LittleFS)
+> Do not skip this step. Without it the settings page cannot open. On the serial monitor you will see `LittleFS mount failed!` when the web config is started.
 
-> **Do not forget this step. Without it the settings page will not work.**
+The web page (`SaberWeb.html`) is stored in the `data` folder of the sketch and is written to the ESP32's LittleFS partition. Arduino IDE 2.x has no built-in function for this, so you need a plugin.
 
-The web interface files must be uploaded separately to the ESP32's LittleFS filesystem.
+**Install the plugin once**
 
-For Arduino IDE 2.x, use the [Arduino LittleFS Upload plugin](https://github.com/earlephilhower/arduino-littlefs-upload).
+1. Download the latest `.vsix` file from the [arduino-littlefs-upload](https://github.com/earlephilhower/arduino-littlefs-upload) project.
+2. Copy it into the Arduino IDE plugins folder. Create the folder if it does not exist:
+   - Windows: `C:\Users\<YourUser>\.arduinoIDE\plugins`
+   - macOS and Linux: `~/.arduinoIDE/plugins`
+3. Restart the Arduino IDE.
 
-1. Download the latest `.vsix` release from the plugin's GitHub repository.
-2. Copy the `.vsix` file into the Arduino IDE plugins directory:
-   - **Windows:** `C:\Users\<username>\.arduinoIDE\plugins\`
-   - **macOS/Linux:** `~/.arduinoIDE/plugins/`
-3. Restart Arduino IDE.
-4. Make sure the web interface files are in the sketch's `data` folder.
-5. Select the correct ESP32 board and serial port.
-6. Compile the sketch at least once.
-7. Close the Serial Monitor if it is open.
-8. Press `Ctrl + Shift + P` to open the Command Palette.
-9. Search for and select **Upload LittleFS to Pico/ESP8266/ESP32**.
-10. Wait until the upload has completed.
+If these steps have changed, follow the plugin's own README.
 
-The web interface files are now stored in the ESP32's flash filesystem.
+**Upload the web page**
 
-**Note:** Uploading the firmware and uploading LittleFS are two separate operations. Uploading the firmware does not automatically upload the web interface.
+1. Check that the `ESP32_Lightsaber_tasks` folder contains a `data` folder with `SaberWeb.html`.
+2. Close the Serial Monitor.
+3. Press `Ctrl + Shift + P` (`Cmd + Shift + P` on macOS) to open the command palette.
+4. Choose **Upload LittleFS to Pico/ESP8266/ESP32**.
+5. Wait until the upload has finished.
 
-#### Check that it works
+You only need to repeat this step when the web page changes.
 
-After uploading both the firmware and the LittleFS filesystem:
+## Check that it works
 
-1. Open the Arduino IDE Serial Monitor.
-2. Set the baud rate to **115200**.
-3. Reset or power-cycle the ESP32.
-4. Check the startup output for errors.
+1. Open the Serial Monitor at `115200` baud and press the **EN/RESET** button.
+2. At start-up you should see output like this, in this order:
+   - the button, MPU, LED and DFPlayer tasks reporting that they run on core 1
+   - `MPU6050 connection successful`
+   - the DFPlayer version and volume, and the number of files on the SD card
+   - `starting...`
+3. The boot sound plays, and the button LEDs turn red.
+4. Click the main button. The blade should ignite, and the button LEDs turn blue.
+5. To test the web page, switch the saber off and double-click the main button. The serial monitor should show `LittleFS mounted!`, `Access Point Started` and an IP address. The button LEDs turn green. Connect to the `SaberWeb` Wi-Fi network and the settings page should open.
 
-The firmware uses separate FreeRTOS tasks to handle the different components of the lightsaber.
-
-**Initial hardware tests**
-
-Before assembling the complete lightsaber, check the following:
-
-- **LEDs:** Verify that the blade and crystal LEDs illuminate correctly.
-- **Buttons:** Check that both buttons respond and that their RGB indicators work.
-- **Audio:** Verify that the DFPlayer Mini initializes and plays the sound files from the SD card.
-- **Motion detection:** Check that the MPU6050 is detected and responds to movement.
-- **Settings page:** Verify that the web interface loads and that configuration changes can be saved.
-
-**Standalone tests**
-
-The repository contains a [`tests`](https://github.com/PetervanderBurgt/ESP32_Lightsaber/tree/main/tests) folder with separate test sketches.
-
-These can be used to investigate individual hardware components before troubleshooting the complete firmware.
-
-If something does not work, test the relevant component separately before investigating the complete lightsaber firmware.
+For a full test after assembly, see [Final Assembly and Testing](Final-Assembly-and-Testing).
 
 ## Troubleshooting
 
-**esptool cannot connect**
+**esptool or Arduino cannot connect**
 
-- Hold down the **BOOT** button, start the flash command while holding it, and release when esptool starts connecting or writing.
+- Hold down the **BOOT** button, start the flash or upload while holding it, and release when it starts connecting or writing.
 - Some boards enter download mode automatically. Timing varies per board.
 
 **Serial port is missing**
@@ -282,16 +239,30 @@ If something does not work, test the relevant component separately before invest
 
 - Close the Serial Monitor and other terminal programs, then try again.
 
-**Flashing fails or is unreliable**
+**Flashing or uploading fails or is unreliable**
 
-- Lower the baud rate to `115200`.
+- Lower the baud rate (esptool: `115200`, Arduino: **Tools → Upload Speed**).
 - Try another cable or port.
 - Check that the selected port belongs to the ESP32.
-- Make sure you downloaded the merged `.bin`, not the application-only `.bin` or the `.elf`.
+- With Option A, make sure you downloaded the merged `.bin`, not the application-only `.bin` or the `.elf`.
 
 **Permission denied (Linux)**
 
 - Your user may lack access to the serial device. Add your account to the group that owns it (often `dialout`), then log out and in again.
+
+**Compile errors**
+
+- Check that you installed the libraries and board package in the versions from the table.
+- Check that the folder and the `.ino` file have the same name.
+
+**`LittleFS mount failed!` or the web page does not open**
+
+- The web page has not been uploaded, or the partition scheme has no data partition. Repeat [B5](#b5-upload-the-web-page-littlefs) and check the partition scheme in [B4](#b4-upload-the-code).
+- Connect to the `SaberWeb` network, and open the page with a browser if it does not open automatically.
+
+**`MPU6050 connection failed`**
+
+- Check the wiring of the sensor. See [MPU6050 Calibration](Software-MPU-Calibration#troubleshooting).
 
 See also the main [Troubleshooting](Troubleshooting) page.
 
@@ -301,6 +272,7 @@ See also the main [Troubleshooting](Troubleshooting) page.
 - Do not flash the `.elf` file.
 - Do not flash the application-only `.ino.bin` at `0x0` using this procedure.
 - Check board compatibility before flashing a different ESP32 model.
+- Settings made through the config menu or the web page are stored in flash and survive a normal firmware update.
 
 ## Credits and references
 
@@ -308,6 +280,7 @@ See also the main [Troubleshooting](Troubleshooting) page.
 - Firmware: [Releases](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases)
 - Flashing tool: [Espressif esptool](https://github.com/espressif/esptool)
 - Development environment: [Arduino IDE](https://www.arduino.cc/en/software)
+- LittleFS upload plugin: [arduino-littlefs-upload](https://github.com/earlephilhower/arduino-littlefs-upload)
 
 ---
 

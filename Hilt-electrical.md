@@ -41,4 +41,4 @@ Power chain: 18650 cell, TP4056 charger, boost converter (5V), then ESP32 / DFPl
 - Check polarity before connecting the battery.
 - Test the boost converter output voltage before connecting the ESP32.
 
-Next: [Hilt: Mechanical](Hilt-Mechanical)
+Next: [Software: MPU6050 Calibration](Software-MPU-Calibration)

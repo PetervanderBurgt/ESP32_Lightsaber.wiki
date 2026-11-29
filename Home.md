@@ -19,7 +19,7 @@ A lightsaber built around an ESP32 and FreeRTOS tasks, with sound, motion detect
    - [Custom PCB](Custom-PCB)
 2. **Building the lightsaber**
    - [Overview](Building-the-Lightsaber)
-   - Software: [ESP32](Software-ESP32), [DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)
+   - Software: [ESP32](Software-ESP32), [DFPlayer Mini SD Card](Software-DFPlayer-SD-Card), [MPU6050 Calibration](Software-MPU-Calibration)
    - Hilt: [Electrical](Hilt-Electrical), [Mechanical](Hilt-Mechanical)
    - Blade: [Electrical](Blade-Electrical), [Mechanical](Blade-Mechanical)
    - [Final Assembly and Testing](Final-Assembly-and-Testing)
