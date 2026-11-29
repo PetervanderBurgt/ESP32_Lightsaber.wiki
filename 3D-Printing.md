@@ -6,13 +6,13 @@ Files are in the [`3D Print Files`](https://github.com/PetervanderBurgt/ESP32_Li
 
 | Part | Qty | Notes |
 | ---- | --- | ----- |
-| Lightsaber Carriage Top | 1 | |
-| Lightsaber Carriage Bottom | 1 | |
-| Bottom Sleeve | 1 | |
-| Top Sleeve Bottom | 1 | |
-| Top Sleeve Top | 1 | |
-| Blade Stopper Top | 1 | |
-| Blade Stopper Bottom | 1 | |
+| Lightsaber Carriage Top | 1 | Bambu Lab PLA Basic Black (10101) |
+| Lightsaber Carriage Bottom | 1 | Bambu Lab PLA Basic Black (10101) |
+| Bottom Sleeve | 1 | Bambu Lab PLA Basic Silver (10102) |
+| Top Sleeve Bottom | 1 | Bambu Lab PLA Basic Silver (10102) |
+| Top Sleeve Top | 1 | Bambu Lab PLA Basic Silver (10102) |
+| Blade Stopper Top | 1 | Bambu Lab PETG Translucent Clear (32101) |
+| Blade Stopper Bottom | 1 | Bambu Lab PETG Translucent Clear (32101) |
 
 ## Print settings
 
@@ -23,21 +23,6 @@ The only difference is that for the following files (Tree) Support was enabled:
 - Blade Stopper Top.stl (Even better to use PLA as support material, so there can be a zero mm gap)
 - Bottom Sleeve.stl
 - Top Sleeve Bottom.stl
-
-Colors and Material:
-
-- Bambu Lab PLA Basic Black (10101):
-  - Lightsaber carriage bottom.stl
-  - Lightsaber carriage bottom.stl
-  - Blade Stopper Bottom.stl
-
-- Bambu Lab PLA Basic Silver (10102):
-  - Bottom Sleeve.stl
-  - Top Sleeve Bottom.stl
-  - Top Sleeve Top.stl
-  
-- Bambu Lab PETG Translucent Clear (32101):
-  - Blade Stopper Top.stl 
 
 ## Tips
 
