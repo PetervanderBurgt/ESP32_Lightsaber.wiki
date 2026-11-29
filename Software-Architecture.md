@@ -130,7 +130,7 @@ Effect durations and animation times are the `*_FX_DURATION`, `BLADE_IGNITION_MS
 ## Buttons
 
 - Two buttons are handled with the OneButton library, one instance of the `Buttons` class each: `button_double_main` and `button_double_secondary`.
-- Timing: a click is a press shorter than 200 ms, a long press starts at 400 ms (`CLICK` and `LONG_PRESS` in `buttons.h`).
+- Timing: a press held for 400 ms is a long press (`LONG_PRESS` in `buttons.h`). A click is confirmed 200 ms after release if no second click follows, so a double click needs its second press within that window (`CLICK`).
 - Each callback checks `global_state` and `lightsaber_on_state` first, so the same press does different things in different states.
 - Each button has an RGB LED that shows the state: red when idle, blue when on, green in the config menu and in the web config. They are driven active-low (common anode).
 - While the config menu is open the button task priority is raised by one.

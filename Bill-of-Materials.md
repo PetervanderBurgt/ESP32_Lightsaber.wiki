@@ -39,5 +39,3 @@ See [3D Printing](3D-Printing).
 ## Software and libraries
 
 See [Software: ESP32](Software-ESP32).
-
-<!-- TODO: add product links, or link to the table in the README. Keep ONE source of truth. -->
