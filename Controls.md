@@ -23,7 +23,7 @@ Each button has a small RGB LED. Its colour tells you the state of the saber.
 | ------ | ----- |
 | Red | Saber off (and starting up) |
 | Blue | Saber on |
-| Green | Config menu, or web config active |
+| Green | Config menu or web config active, see [Configuration](Configuration) |
 
 ## The states of the saber
 
@@ -32,33 +32,37 @@ Each button has a small RGB LED. Its colour tells you the state of the saber.
 | **Booting** | Switching the power on, or leaving the config menu | The boot sound plays. The crystal LED in the hilt lights up in the main colour |
 | **Off** | After booting, or after retracting the blade | Blade dark, crystal LED lit, buttons red |
 | **On** | Click the main button when off | Blade lit and humming, buttons blue |
-| **Config menu** | Long press of the secondary button when off | Spoken menu, buttons green |
-| **Web config** | Double click of the main button when off | Wi-Fi network `SaberWeb`, buttons green |
+| **Config menu** | Long press of the secondary button when off | Spoken menu, buttons green. See [Configuration](Configuration#config-menu) |
+| **Web config** | Double click of the main button when off | Wi-Fi network, buttons green. See [Configuration](Configuration#web-config) |
 
 For the technical background, see the state machine in [Software Architecture](Software-Architecture#state-machine).
 
 ## Quick reference
 
-| Action | Off | Web config | On (blade lit and humming) | Config menu |
-| ------ | --- | ---------- | -------------------------- | ----------- |
-| **Main click** | Switch the blade on | Nothing | Arm blaster | Next or higher value |
-| **Main double click** | Start web config | Stop web config | Tip melt | Nothing |
-| **Main long press** | Nothing | Nothing | Switch the blade off | Next menu item |
-| **Secondary click** | Nothing | Nothing | Blaster deflect | Previous or lower value |
-| **Secondary double click** | Nothing | Nothing | Arm lockup | Nothing |
-| **Secondary long press** | Open config menu | Opens config menu (stop web config first) | Lockup, for as long as you hold | Save and exit |
+| Action | Off | On (blade lit and humming) |
+| ------ | --- | -------------------------- |
+| **Main click** | Switch the blade on | Arm blaster |
+| **Main double click** | Start web config | Tip melt |
+| **Main long press** | Nothing | Switch the blade off |
+| **Secondary click** | Nothing | Blaster deflect |
+| **Secondary double click** | Nothing | Arm lockup |
+| **Secondary long press** | Open config menu | Lockup, for as long as you hold |
 
 > **Important:** the buttons only act on the **On** column while the blade is lit and resting. While the blade is igniting, retracting, or showing an effect (swing, clash, blaster, lockup, tip melt), button presses are ignored. Wait for the effect to end and try again.
+
+While the config menu or the web config is active the buttons have other functions. These are described in [Configuration](Configuration).
 
 ## Off
 
 After the boot sound the saber is off.
 
 - **Click the main button** to switch the blade on. This only works after the boot sound has finished.
-- **Double click the main button** to start the web config (see below).
+- **Double click the main button** to start the web config.
 - **Long press the secondary button** to open the config menu.
 
 The main button does nothing while the boot sound is still playing. The secondary button's long press does work during the boot sound.
+
+See [Configuration](Configuration) for what the config menu and the web config can do.
 
 ## Switching on
 

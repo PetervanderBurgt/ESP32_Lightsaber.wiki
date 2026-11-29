@@ -8,7 +8,7 @@ The MPU6050 motion sensor measures acceleration and rotation. Every individual s
 
 - The offsets in `pinConfig.h` were measured on the author's sensor. Your sensor will have different values.
 - The firmware already filters out constant components: gravity is removed from the swing detection, and the clash detection uses the sensor's built-in high-pass filter. A saber with a default offset therefore often works, but calibrating your own sensor gives the most consistent swing and clash behaviour.
-- The precompiled firmware from the Releases page contains the author's offsets. To use your own values you must build the firmware from source ([Option B](Software-ESP32#option-b-build-from-source-with-arduino-ide)).
+- The precompiled firmware from the Releases page contains the author's offsets. To use your own values you must build the firmware from source ([Option A](Software-ESP32#option-a-build-from-source-with-arduino-ide)).
 
 ## What you need
 
@@ -58,7 +58,7 @@ The numbers above are the author's values and are only an example. Use your own.
 
 ## 5. Upload the lightsaber firmware
 
-Upload the main sketch again, as described in [Software: ESP32, upload the code](Software-ESP32#b4-upload-the-code). You do not need to upload the web page again.
+Upload the main sketch again, as described in [Software: ESP32, upload the code](Software-ESP32#a4-upload-the-code). You do not need to upload the web page again.
 
 ## 6. Check the result
 

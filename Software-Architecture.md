@@ -194,6 +194,8 @@ The global track number of a sound is `(font - 1) * 30 + 29 + track`, with `font
 
 ## Settings and the config menu
 
+For how to use the menu and the web page, see [Configuration](Configuration).
+
 **Persistence**
 
 Settings are stored in flash with the `Preferences` library, in the namespace `Lightsaber`. They are read once in `setup()` and written when the menu is saved or when the web page is submitted.

@@ -159,13 +159,13 @@ Do not open the config menu while the web config is running. Stop the web config
 
 ### If the page does not open
 
-- The web page needs to be uploaded to the saber once during installation, see [Software: ESP32](Software-ESP32#b5-upload-the-web-page-littlefs). If you see `LittleFS mount failed!` in the serial monitor, the page is missing.
+- The web page needs to be uploaded to the saber once during installation, see [Software: ESP32](Software-ESP32#a5-upload-the-web-page-littlefs). If you see `LittleFS mount failed!` in the serial monitor, the page is missing.
 - Check that your phone is connected to `SaberWeb`, and open `http://192.168.4.1` in a browser.
 - Stop and start the web config again with a double click of the main button.
 
 ## Advanced settings
 
-Some settings are not available in the menu or on the web page. They are set in `pinConfig.h` and need the firmware to be built and uploaded again, see [Software: ESP32](Software-ESP32#option-b-build-from-source-with-arduino-ide).
+Some settings are not available in the menu or on the web page. They are set in `pinConfig.h` and need the firmware to be built and uploaded again, see [Software: ESP32](Software-ESP32#option-a-build-from-source-with-arduino-ide).
 
 | Setting | Default | Meaning |
 | ------- | ------- | ------- |
