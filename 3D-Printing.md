@@ -16,12 +16,31 @@ Files are in the [`3D Print Files`](https://github.com/PetervanderBurgt/ESP32_Li
 
 ## Print settings
 
-- Material: <!-- TODO -->
-- Layer height: <!-- TODO -->
-- Infill: <!-- TODO -->
-- Supports: <!-- TODO -->
-- Orientation per part: <!-- TODO -->
+For 3D printing the standard Bambu Lab PLA profiles were used on `0.20mm Standard @BBL A1` Profile.
+The only difference is that for the following files (Tree) Support was enabled:
+- Lightsaber carriage bottom.stl
+- Lightsaber carriage bottom.stl
+- Blade Stopper Top.stl (Even better to use PLA as support material, so there can be a zero mm gap)
+- Bottom Sleeve.stl
+- Top Sleeve Bottom.stl
+
+Colors and Material:
+
+- Bambu Lab PLA Basic Black (10101):
+  - Lightsaber carriage bottom.stl
+  - Lightsaber carriage bottom.stl
+  - Blade Stopper Bottom.stl
+
+- Bambu Lab PLA Basic Silver (10102):
+  - Bottom Sleeve.stl
+  - Top Sleeve Bottom.stl
+  - Top Sleeve Top.stl
+  
+- Bambu Lab PETG Translucent Clear (32101):
+  - Blade Stopper Top.stl 
 
 ## Tips
 
-<!-- TODO: tolerances, post-processing, fit checks -->
+If everything is correct, nearly no post processing should be needed, except removal of support.
+As all lightsabers are hand work, it may be needed to sand some stuff to make sure everything fits.
+A pair of side cutters would be nice for this
