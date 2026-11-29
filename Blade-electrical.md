@@ -1,185 +1,156 @@
-# Welcome to the ESP32 Lightsaber Blade Electronics Building chapter
+# Blade: Electrical
 
-[Back to Home](./Home)
-[Back to Blade](./Blade)
+[Home](Home) · [Building the Lightsaber](Building-the-Lightsaber)
 
-Building a Lightsaber Blade
+This page covers the electrical assembly of the blade: preparing and soldering the LED strips, wiring the blade connector, gluing the strips together and testing the result. The mechanical side (diffuser, foil, tube and stoppers) is on the next page, [Blade: Mechanical](Blade-Mechanical).
 
-This guide explains the electrical assembly of an illuminated lightsaber blade. It covers preparing the LED strips, soldering the LED strips, preparing and soldering the blade connector, and gluing both LED strips together.
+## Overview
 
-## Materials and Components
+The blade consists of two COB LED strips that are wired to a 3-pin GX12 connector. This connector plugs into the matching connector on the hilt (see [Hilt: Electrical](Hilt-Electrical)), which supplies power and the data signal from the ESP32.
 
-**Required components**
-|Component                  |	Purpose                                     |
-| ------------------------- | --------------------------------------------- |
-|LED strips (2x)	        |Blade illumination                             |
-|Blade connector	        |Electrical connection between blade and hilt   |
-|Electrical wire	        |Connects LED strips to the blade connector     |
-|Heat-shrink tubing	        |Insulates solder connections                   |
-|Suitable adhesive	        |Glues both LED strips together                 |
-|LED controller	            |Controls LED operation                         |
-|Compatible power supply	|Powers the LED system                          |
+<!-- TODO: add wiring diagram -->
 
-**Required tools**
-- Soldering iron
-- Electronics solder
-- Wire stripper
-- Side cutters
+> **Why 100 LEDs/m?** Strips with 160 LEDs/m were tried, but they drew too much power for this build. Use the 100 LEDs/m strips listed in the [Bill of Materials](Bill-of-Materials).
 
-**Optional tools**
-- Heat gun
-- Multimeter
-- Tweezers
-- Helping hands or PCB holder
+## Materials and tools
 
-## Preparing LED Strips
+**Components**
 
-Before soldering, both LED strips need to be prepared.
+| Component | Purpose |
+| --------- | ------- |
+| COB LED strip, 100 LEDs/m, 5 mm wide, 1 m (2x) | Blade illumination |
+| GX12 P3 connector, female | Connects the blade to the hilt |
+| Electrical wire | Connects the strips to the connector |
+| Heat-shrink tubing | Insulates solder joints |
+| Adhesive | Glues the two strips together |
 
-1. Identify the type and model of both LED strips.
-1. Verify that both strips have compatible electrical specifications.
-1. Identify the positive, negative, and data connections (if applicable).
-1. Determine the required strip orientation.
-1. Identify the designated solder pads.
-1. Check that both LED strips are undamaged.
-1. Verify that the LED strips are compatible with the controller.
+For testing you also need either the finished hilt electronics with the firmware flashed (see [Software: ESP32](Software-ESP32)), or a current-limited 5 V bench supply.
 
-**Important considerations**
-1. Check the operating voltage of both strips.
-1. Identify the correct signal direction for addressable LEDs.
-1. Make sure the LED strips have compatible data protocols.
-1. Keep track of the positive and negative connections.
-1. Never assume that similarly positioned solder pads have the same function.
+**Tools**
 
-## Soldering LED Strips
+- Soldering iron and electronics solder
+- Wire stripper and side cutters
+- Multimeter (strongly recommended for the continuity and short-circuit checks)
+- Heat gun, tweezers, and helping hands or a PCB holder (optional)
 
-The LED strips need reliable electrical connections.
+## 1. Prepare the LED strips
 
-1. Identify the corresponding solder pads on both LED strips.
-1. Prepare the required connecting wires.
-1. Strip the wire insulation.
-1. Prepare the solder pads and wire ends.
-1. Solder the connections according to the LED manufacturer's wiring diagram.
-1. Inspect the solder joints for unwanted bridges or loose connections.
-1. Insulate exposed connections using heat-shrink tubing where appropriate.
+1. Identify the type and model of both strips and check that they are identical.
+2. Check that both strips are undamaged and that all LEDs are intact.
+3. Identify the **+5V**, **GND** and **data** pads on each strip.
+4. Identify the **data direction**. Addressable strips only work in one direction, usually marked with an arrow.
+5. Decide the orientation of both strips and which end connects to the blade connector.
+6. Confirm that the strips are compatible with the controller, as described in [Software: ESP32](Software-ESP32).
 
-For addressable LED strips, make sure the data connections are also correctly identified.
+> Never assume that pads in a similar position have the same function. Always check the markings on your own strips.
 
-**Electrical checks**
+## 2. Solder the LED strips
 
-Before connecting the strips to the controller:
+1. Identify the matching solder pads on both strips.
+2. Cut the connecting wires to length and strip the ends.
+3. Tin the pads and the wire ends.
+4. Solder the connections according to your wiring diagram.
+5. Check each joint for bridges between neighbouring pads and for loose wires.
+6. Insulate exposed connections with heat-shrink tubing where possible.
 
-1. Check continuity of the intended connections.
-1. Check for unintended shorts between power and ground.
-1. Verify the polarity.
-1. Confirm that the data connections are correctly identified.
+<!-- TODO: describe how the two strips are connected to each other (power / data) and add photos -->
 
-## Preparing the Blade Connector
+**Check before connecting anything**
 
-The blade connector provides the electrical interface between the blade and the lightsaber hilt.
+- [ ] Continuity of every intended connection
+- [ ] No short between +5V and GND
+- [ ] Polarity is correct
+- [ ] Data connection is on the correct pad and in the correct direction
 
-Before soldering, identify all electrical terminals.
+## 3. Prepare the blade connector
 
-1. Obtain the connector pinout or wiring documentation.
-1. Identify the positive terminal.
-1. Identify the ground terminal.
-1. Identify data or signal terminals, if applicable.
-1. Identify any additional terminals required by the electronics.
-1. Verify that the connector is compatible with the lightsaber controller.
-1. Important considerations
+The GX12 P3 connector has three terminals. Based on the power and data needs of the strips, these are normally **+5V**, **GND** and **data**, but verify this against the pinout of the connector on the hilt.
 
-The connector pinout must match the electronics on both sides.
+1. Obtain or draw the pinout of the connector.
+2. Identify the +5V, GND and data terminals.
+3. Check that the pinout matches the male connector on the hilt. A mismatch can damage the electronics.
 
-Do not rely solely on physical pin positions or wire colors. Always verify the actual electrical function of each terminal.
+> Do not rely on pin position or wire colour alone. Use a multimeter to confirm what each terminal is connected to.
 
-## Soldering the Blade Connector
+## 4. Solder the blade connector
 
-Once the connector terminals have been identified, the electrical wiring can be connected.
+1. Cut the wires to length. Leave enough slack that the connection is not under tension once the blade is assembled.
+2. Solder each wire to the correct terminal according to your verified wiring diagram.
+3. Insulate the connections.
+4. Inspect the joints.
 
-1. Prepare the required connecting wires.
-1. Identify which wires correspond to each connector terminal.
-1. Solder the wires according to the verified wiring diagram.
-1. Insulate exposed connections.
-1. Inspect the solder joints.
-1. Verify electrical continuity.
-1. Check for unintended shorts.
-1. Electrical checks
+**Check before connecting to the hilt**
 
-Before connecting the blade connector to the controller:
+- [ ] +5V and GND are on the correct terminals
+- [ ] Data is on the correct terminal
+- [ ] No short circuits between terminals
+- [ ] Pinout matches the hilt connector
 
-1. Verify positive and ground connections.
-1. Check all signal connections.
-1. Confirm that there are no short circuits.
-1. Verify that the connector pinout matches the controller.
-1. Check that the wiring is consistent with the LED strip specifications.
+## 5. Glue the two LED strips together
 
-## Gluing Both LED Strips Together
+Only do this after both strips have been wired and tested electrically (see the checks above).
 
-Once both LED strips have been electrically prepared and tested, they can be glued together.
+1. Check the orientation of both strips.
+2. Align them so that the LEDs line up.
+3. Make sure the wires are not under tension.
+4. Apply an adhesive that is compatible with the strip material.
+5. Press the strips together and keep them aligned while the adhesive cures, following the adhesive's instructions.
 
-1. Identify the correct orientation of both LED strips.
-1. Align the strips so that their intended sides face each other.
-1. Check that the LED positions are aligned.
-1. Verify that the electrical connections are not under tension.
-1. Apply an adhesive compatible with the LED strip materials.
-1. Glue both LED strips together.
-1. Allow the adhesive to cure according to the manufacturer's instructions.
+**Important**
 
-Important considerations
+- Do not cover LEDs with adhesive.
+- Keep solder pads and contacts free from glue.
+- Avoid pressing hard on the LEDs.
+- Make sure the adhesive does not damage the strip insulation.
 
-1. Do not cover LEDs with excessive adhesive.
-1. Keep solder pads and electrical contacts free from glue.
-1. Avoid excessive pressure on the LED components.
-1. Ensure that the adhesive does not damage the LED strip insulation.
-1. Make sure the strips remain correctly aligned while curing.
+<!-- TODO: adhesive that was used, photos -->
 
-## Electrical Testing
-
-After completing the electrical assembly, perform a complete electrical inspection.
+## 6. Electrical test
 
 **Before powering on**
 
-- [ ] Verify LED strip polarity.
-- [ ] Check all solder joints.
-- [ ] Verify the blade connector pinout.
-- [ ] Check continuity of electrical connections.
-- [ ] Check for shorts between positive and ground.
-- [ ] Verify data connections.
-- [ ] Confirm controller compatibility.
-- [ ] Confirm power supply voltage compatibility.
+- [ ] Strip polarity verified
+- [ ] All solder joints inspected
+- [ ] Connector pinout verified
+- [ ] No short between +5V and GND
+- [ ] Data connection verified
+- [ ] Power supply voltage matches the strips (5 V)
 
 **Power-on test**
 
-- [ ] Connect the assembly to a compatible current-limited power supply.
-- [ ] Verify that the controller recognizes the LED strips.
-- [ ] Test LED illumination.
-- [ ] Verify that both strips operate correctly.
-- [ ] Test the supported LED effects.
-- [ ] Monitor for excessive heat or abnormal current consumption.
+- [ ] Connect through a current-limited supply, or through the hilt electronics
+- [ ] All LEDs light up
+- [ ] Both strips work
+- [ ] LED effects work (for example colours and the blade on/off animation)
+- [ ] No excessive heat or abnormal current draw
 
-Disconnect power immediately if you detect unexpected heating, smoke, or abnormal electrical behavior.
+Disconnect power immediately if you notice heat, smoke or unusual behaviour.
 
 ## Troubleshooting
-| Problem	                        | Possible cause                                            |
-| --------------------------------- | --------------------------------------------------------- |
-| LEDs do not turn on	            | Incorrect polarity or missing power                       |
-| Only one strip works	            | Incorrect wiring or damaged connection                    |
-| LEDs flicker	                    | Poor solder joint or unstable power                       |
-| Incorrect LED colors	            | Incorrect data configuration or signal wiring             |
-| LED effects do not work	        | Incorrect data direction or controller configuration      |
-| Controller does not detect LEDs	| Incorrect signal connection or incompatible LED protocol  |
-| Excessive heat	                | Electrical overload or incorrect power configuration      |
 
-Always disconnect the power before inspecting or changing electrical connections.
+| Problem | Possible cause |
+| ------- | -------------- |
+| LEDs do not turn on | Wrong polarity or no power |
+| Only one strip works | Wiring error or damaged connection |
+| LEDs flicker | Poor solder joint or unstable power |
+| Wrong colours | Wrong data configuration or signal wiring |
+| Effects do not work | Data connected in the wrong direction, or wrong configuration |
+| Controller does not detect the LEDs | Data connection wrong or incompatible LED type |
+| Excessive heat | Overload or incorrect power setup |
 
-## Safety Notes
-- Use electronics-rated solder and suitable soldering equipment.
-- Work in a well-ventilated area.
-- Use a heat-resistant soldering surface.
-- Avoid touching hot soldering iron components.
-- Never exceed the LED manufacturer's voltage specifications.
-- Ensure the power supply can safely support the LED load.
-- Disconnect power before modifying wiring.
-- Never operate damaged batteries or electrical components.
+See also the main [Troubleshooting](Troubleshooting) page.
+
+## Safety
+
+- Use electronics-grade solder and work in a ventilated area.
+- Use a heat-resistant work surface and do not touch the hot iron.
+- Do not exceed the voltage specification of the strips.
+- Make sure the power supply can handle the LED load.
+- Disconnect power before changing any wiring.
+- Never use damaged batteries or electronics.
+
+---
+
+Next: [Blade: Mechanical](Blade-Mechanical)
 
 May the Force be with you!

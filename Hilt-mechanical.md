@@ -1,4 +1,18 @@
-# Welcome to the ESP32 Lightsaber Hilt Mechanics Building chapter
+# Hilt: Mechanical
 
-[Back to Home](./Home)
-[Back to Hilt](./Hilt)
+## Parts needed
+
+See [3D Printing](3D-Printing).
+
+## Assembly steps
+
+1. <!-- TODO: mount components on the carriage -->
+2. <!-- TODO: speaker mounting -->
+3. <!-- TODO: carriage into sleeve -->
+4. <!-- TODO: buttons, switch, charging port -->
+
+## Tips
+
+<!-- TODO -->
+
+Next: [Blade: Electrical](Blade-Electrical)

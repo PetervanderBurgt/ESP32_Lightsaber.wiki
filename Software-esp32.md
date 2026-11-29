@@ -1,398 +1,212 @@
-# ESP32 Lightsaber --- Firmware Installation
-[Back to Software](./Software)
+# Software: ESP32
 
-Use this guide to install the precompiled firmware for the **ESP32
-Lightsaber** project. The firmware is provided as a binary file in the
-project's GitHub Releases.
+[Home](Home) · [Building the Lightsaber](Building-the-Lightsaber)
 
-> **Important:** This guide is for the original ESP32 (ESP32-WROOM-32).
-> Do not assume that the same binary or flash command is suitable for
-> other ESP32 variants.
+There are two ways to get the firmware onto the ESP32:
+
+| | Option A: precompiled firmware | Option B: build from source |
+| --- | --- | --- |
+| For | Most builders | Modifying or developing the code |
+| Needs | `esptool` and the release `.bin` file | Arduino IDE and libraries |
+| Section | [Option A](#option-a-flash-the-precompiled-firmware) | [Option B](#option-b-build-from-source-with-arduino-ide) |
+
+> **This guide is for the original ESP32 (ESP32-WROOM-32)**, originally created for the Wemos D1 Mini ESP32. Do not assume that the same binary or flash command works for other ESP32 variants.
 
 ## Requirements
 
--   An original ESP32-WROOM-32 board (Originally created for Wemos D1 MINI ESP32).
--   A USB data cable (some USB cables provide power only).
--   A computer running Windows, macOS, or Linux.
--   Python 3, if you plan to install and run esptool with pip.
--   The firmware `.bin` file from the project's Releases page.
--   [esptool](https://github.com/espressif/esptool), Espressif's ESP32
-    flashing utility.
+- An ESP32-WROOM-32 board
+- A USB **data** cable (some cables only supply power)
+- A computer running Windows, macOS or Linux
 
-## 1. Download the firmware
+## Option A: flash the precompiled firmware
 
-1.  Open the [ESP32 Lightsaber Releases
-    page](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases).
+The firmware is provided as a binary file in the project's [GitHub Releases](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases).
 
-2.  Open the latest release.
+### A1. Download the firmware
 
-3.  Expand **Assets**.
+1. Open the [Releases page](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases) and open the latest release.
+2. Expand **Assets**.
+3. Download `ESP32_Lightsaber_tasks.ino.merged.bin`.
+4. Save it somewhere easy to find, such as `Downloads/ESP32-Lightsaber`.
 
-4.  Download the merged firmware binary. For the release described by
-    this project, look for:
+The merged binary is flashed at address `0x0` and contains the bootloader, partition table and application in one image.
 
-    `ESP32_Lightsaber_tasks.ino.merged.bin`
+| File | Use |
+| ---- | --- |
+| `ESP32_Lightsaber_tasks.ino.merged.bin` | **Use this one** |
+| `ESP32_Lightsaber_tasks.ino.bin` | Application only. Do not flash at `0x0` with the command below |
+| `ESP32_Lightsaber_tasks.ino.elf` | Debug information. Never flashed |
 
-5.  Save the file in a folder that is easy to find, such as
-    `Downloads/ESP32-Lightsaber`.
+Always check the release notes in case a release uses a different layout.
 
-The merged binary is the file to flash at address `0x0`. It includes the
-bootloader, partition table, and application firmware in one image.
+<!-- CHECK: does the merged binary include the LittleFS web page? If not, add a littlefs.bin to the release and document its flash offset here. -->
 
-### Other files in the release
+> **Settings web page:** the merged binary contains the firmware. Unless the release notes say otherwise, the settings web page is stored in LittleFS and needs a separate upload. See [Upload the web page](#upload-the-web-page-littlefs).
 
-You may also see files such as:
+### A2. Install or locate esptool
 
--   `ESP32_Lightsaber_tasks.ino.bin` --- application-only firmware. Do
-    not use this in place of the merged binary with the `0x0` command
-    below.
--   `ESP32_Lightsaber_tasks.ino.elf` --- debugging information. It is
-    not used to flash the board.
+You only need one of the two options.
 
-Use the merged `.bin` file unless the release notes explicitly instruct
-you to use a different file or flash layout.
+**Using Python (recommended)**
 
-## 2. Install or locate esptool
+1. Install [Python 3](https://www.python.org/downloads/) if you do not have it.
+2. Install esptool:
 
-You can use either a pip installation of esptool or the copy installed
-by the Arduino ESP32 board package. You do not need to install both.
+   ```bash
+   python -m pip install --upgrade esptool
+   ```
 
-### Option A --- Install esptool with Python
+   On some systems use `python3` instead of `python`.
 
-1.  Install Python 3 if it is not already installed:
-    <https://www.python.org/downloads/>
+3. Check that it works:
 
-2.  Open Command Prompt (Windows), Terminal (macOS), or a terminal
-    (Linux).
+   ```bash
+   python -m esptool version
+   ```
 
-3.  Install esptool:
+Running it as `python -m esptool` means you do not need to know where the launcher was installed. If you want to find it anyway, use `python -m pip show esptool`, and `where esptool` (Windows) or `which esptool` (macOS/Linux).
 
-    ``` bash
-    python -m pip install --upgrade esptool
-    ```
+**Using the copy bundled with the Arduino ESP32 board package**
 
-    On some systems, use `python3` instead of `python`:
+If you have installed the Espressif ESP32 platform in Arduino IDE, it includes esptool. Typical locations (`<version>` differs per install):
 
-    ``` bash
-    python3 -m pip install --upgrade esptool
-    ```
+| OS | Location |
+| -- | -------- |
+| Windows | `C:\Users\<YourUser>\AppData\Local\Arduino15\packages\esp32\tools\esptool_py\<version>\esptool.exe` |
+| macOS | `~/Library/Arduino15/packages/esp32/tools/esptool_py/<version>/esptool` |
+| Linux | `~/.arduino15/packages/esp32/tools/esptool_py/<version>/esptool` |
 
-4.  Check that it is available:
+Use its full path in place of `python -m esptool` in the commands below. If you cannot find it, use the Python option.
 
-    ``` bash
-    python -m esptool version
-    ```
+### A3. Connect the ESP32 and find its serial port
 
-    If your system uses `python3`, run `python3 -m esptool version`.
+Connect the board with a USB data cable and note the port name.
 
-**Where is esptool installed when using pip?**
+| OS | Typical port |
+| -- | ------------ |
+| Windows | `COM3`, `COM4`, ... (see Device Manager, Ports) |
+| Linux | `/dev/ttyUSB0` or `/dev/ttyACM0` |
+| macOS | `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` |
 
-The exact location depends on your operating system and Python
-installation.
+If unsure, compare the list of ports before and after connecting the board.
 
--   **Windows:** The command-line launcher is normally in Python's
-    `Scripts` directory. Common locations include:
-    -   `C:\Users\<YourUser>\AppData\Local\Programs\Python\Python3x\Scripts\esptool.exe`
-    -   `C:\Users\<YourUser>\AppData\Roaming\Python\Python3x\Scripts\esptool.exe`
--   **macOS:** It is normally in the Python environment's `bin`
-    directory, often under:
-    -   `~/Library/Python/3.x/bin/esptool`
-    -   or the `bin` directory of the Python installation or virtual
-        environment.
--   **Linux:** It is normally in the Python environment's `bin`
-    directory, often:
-    -   `~/.local/bin/esptool`
-    -   or the `bin` directory of the Python installation or virtual
-        environment.
+### A4. Flash
 
-`3x` / `3.x` represents the installed Python version. These are common
-locations, not guaranteed paths. To ask Python where the command is
-installed, use:
+1. Close the Arduino Serial Monitor and any other program using the port.
+2. Open a terminal in the folder with the `.bin` file (or use the full path).
+3. Run the command, replacing the port with yours:
 
-``` bash
-python -m pip show esptool
-```
+   ```bash
+   python -m esptool --chip esp32 --port COM3 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
+   ```
 
-To locate the launcher:
+   Linux example:
 
--   Windows Command Prompt: `where esptool`
--   macOS/Linux: `which esptool`
+   ```bash
+   python3 -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
+   ```
 
-You can avoid needing the launcher in your PATH by running esptool as
-`python -m esptool` (or `python3 -m esptool`) in the commands below.
+   Using Arduino's bundled esptool on Windows:
 
-### Option B --- Use the esptool installed by Arduino IDE
+   ```powershell
+   & "$env:LOCALAPPDATA\Arduino15\packages\esp32\tools\esptool_py\<version>\esptool.exe" --chip esp32 --port COM3 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
+   ```
 
-If you have installed the Espressif ESP32 board platform through Arduino
-IDE's Boards Manager, Arduino normally downloads its own esptool copy as
-part of that platform.
+4. Wait until esptool reports that writing and verification succeeded. Do not disconnect the board while flashing.
 
-Common locations are:
+If the transfer is unreliable, lower the baud rate to `115200`. Keep `0x0` as the address.
 
--   **Windows:**
+### A5. Restart
 
-    ``` text
-    C:\Users\<YourUser>\AppData\Local\Arduino15\packages\esp32\tools\esptool_py\<version>\esptool.exe
-    ```
+Disconnect and reconnect the USB cable, or press the **EN/RESET** button. The new firmware starts.
 
--   **macOS:**
+## Option B: build from source with Arduino IDE
 
-    ``` text
-    ~/Library/Arduino15/packages/esp32/tools/esptool_py/<version>/esptool
-    ```
+### B1. Install the tools and libraries
 
--   **Linux:**
+All libraries can be installed from within the Arduino IDE.
 
-    ``` text
-    ~/.arduino15/packages/esp32/tools/esptool_py/<version>/esptool
-    ```
+| Software / library | Version |
+| ------------------ | ------- |
+| Arduino IDE | 2.3.6 |
+| esp32 board library (Espressif Systems) | 3.2.0 |
+| MPU6050 (Electronic Cats) | 1.4.3 |
+| OneButton (Matthias Hertel) | 2.6.1 |
+| FastLED (Daniel Garcia) | 3.9.16 |
+| DFPlayer Mini Mp3 (Makuna) | 1.2.3 |
+| ESP Async TCP (ESP32Async) | 2.0.0 |
+| ESP Async WebServer (ESP32Async) | 3.7.6 |
+| Async TCP (ESP32Async) | 3.3.8 |
+| LittleFS | 3.3.12 |
 
-`<version>` is the installed esptool package version. The exact folder
-can differ depending on the operating system, Arduino data-directory
-settings, and installed ESP32 board-platform version.
+<!-- TODO: add the board manager URL and the board selection used in Arduino IDE -->
 
-To find the file, open the `Arduino15/packages/esp32/tools/esptool_py/`
-directory and open the version folder inside it. On Windows, the
-executable is usually named `esptool.exe`; on macOS and Linux it is
-usually named `esptool`.
+### B2. Get the code
 
-You can run that executable directly by using its full path in place of
-`esptool` in the flash command. If you cannot find it, use Option A
-instead.
+<!-- TODO: clone or download the repo and open the sketch in ESP32_Lightsaber_tasks -->
 
-## 3. Connect the ESP32 and identify its serial port
+### B3. Pin mapping
 
-1.  Connect the ESP32 to your computer with a USB data cable.
-2.  Identify the serial port assigned to the board.
+<!-- TODO: table of pin and function. See "Allowed ESP32 pins.png" in the repository. -->
 
-Typical port names are:
+### B4. Upload the code
 
-  Operating system   Typical port
-  ------------------ ----------------------------------------------
-  Windows            `COM3`, `COM4`, etc.
-  Linux              `/dev/ttyUSB0` or `/dev/ttyACM0`
-  macOS              `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*`
+<!-- TODO: board and port selection, upload -->
 
-On Windows, you can check **Device Manager → Ports (COM & LPT)**. On
-macOS and Linux, you can compare the available ports before and after
-connecting the board.
+### Upload the web page (LittleFS)
 
-Make a note of the port name. The example below uses `COM3`; replace it
-with your actual port.
+> Do not forget this step. Without it the settings page will not work.
 
-## 4. Flash the firmware
+<!-- TODO: steps for the LittleFS upload in Arduino IDE 2.x -->
 
-1.  Close Arduino IDE's Serial Monitor and any other program that may be
-    using the ESP32 serial port.
-2.  Open a terminal or command prompt.
-3.  Change to the folder containing the downloaded merged binary, or use
-    the full path to the file in the command.
-4.  Run the appropriate command for your setup.
+## Check that it works
 
-### If esptool was installed with pip
-
-For current esptool versions:
-
-``` bash
-python -m esptool --chip esp32 --port COM3 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
-```
-
-If your system uses `python3`:
-
-``` bash
-python3 -m esptool --chip esp32 --port /dev/ttyUSB0 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
-```
-
-### If using Arduino IDE's bundled esptool
-
-Run the same command, but replace `python -m esptool` with the full path
-to Arduino's esptool executable. For example, on Windows:
-
-``` powershell
-& "$env:LOCALAPPDATA\Arduino15\packages\esp32\tools\esptool_py\<version>\esptool.exe" --chip esp32 --port COM3 --baud 460800 write-flash 0x0 ESP32_Lightsaber_tasks.ino.merged.bin
-```
-
-Replace `<version>` with the folder name that exists on your computer.
-On macOS or Linux, use the full path to the `esptool` executable shown
-in Option B.
-
-### Adjust the command for your computer
-
--   Replace `COM3` with your actual serial port.
--   On Linux, use the port assigned to your board, for example
-    `/dev/ttyUSB0`.
--   On macOS, use the appropriate `/dev/cu.*` port.
--   If the binary is not in the current directory, provide its full
-    path.
--   Keep `0x0` as the flash address when using the merged binary
-    described in this guide.
-
-The `--baud 460800` setting speeds up transfer. If the connection or
-transfer is unreliable, try `115200`.
-
-Wait until esptool reports that writing and verification have completed
-successfully. Do not disconnect the board while it is flashing.
-
-## 5. Install the LittleFS uploader
-
-The ESP32 Lightsaber project also includes a web interface called SaberWeb.html. This website is stored in the ESP32's LittleFS filesystem, separate from the firmware.
-You must upload the website files separately after flashing the firmware.
-
-**Install the LittleFS uploader plugin**
-
-The uploader allows Arduino IDE to transfer files from a local data folder to the ESP32's LittleFS filesystem.
-
-1. Close Arduino IDE.
-1. Open the ESP32 LittleFS uploader GitHub repository: `https://github.com/lorol/arduino-esp32littlefs-plugin`
-1. Download the latest compatible release from the repository's Releases page: `https://github.com/lorol/arduino-esp32littlefs-plugin/releases`
-1. Extract the downloaded archive.
-1. Locate the ESP32FS folder.
-1. Copy the complete ESP32FS folder into your Arduino sketchbook's tools directory.
-
-The directory structure should look like this:
-
-**Windows:**
-```
-Documents/
-└── Arduino/
-    └── tools/
-        └── ESP32FS/
-            └── tool/
-                └── esp32littlefs.jar
-```
-**macOS / Linux:**
-```
-~/Arduino/
-└── tools/
-    └── ESP32FS/
-        └── tool/
-            └── esp32littlefs.jar
-```
-If the tools directory does not exist, create it.
-
-7. Start Arduino IDE again.
-
-**Note:** This is the legacy Arduino IDE 1.x-style uploader plugin. If you are using Arduino IDE 2.x, use a compatible LittleFS uploader extension/tool instead. The legacy plugin does not automatically appear in Arduino IDE 2.x.
-
-## 6. Upload the SaberWeb website to LittleFS
-
-After installing the uploader, you can upload the website files to your ESP32.
-
-**Prepare the website files**
-
-1. Open the ESP32 Lightsaber Arduino sketch directory.
-1. Create a folder named data next to the .ino file, if it does not already exist.
-1. Place SaberWeb.html inside this folder.
-
-Your directory structure should look like this:
-
-```
-ESP32_Lightsaber_tasks/
-├── ESP32_Lightsaber_tasks.ino
-└── data/
-    └── SaberWeb.html
-```
-Make sure the filename and capitalization are correct.
-
-**Upload the filesystem**
-
-1. Connect the ESP32 to your computer using USB.
-1. Open the ESP32 Lightsaber sketch in Arduino IDE.
-1. Select the correct ESP32 board under Tools → Board.
-1. Select the correct serial port under Tools → Port.
-1. Make sure the selected partition scheme supports LittleFS and provides enough filesystem space for the website.
-1. Close Serial Monitor if it is open.
-1. Select Tools → ESP32 Sketch Data Upload.
-1. Wait for the uploader to finish.
-
-The contents of the data folder will now be uploaded to the ESP32's LittleFS filesystem.
-
-**Important:** Uploading LittleFS data is a separate operation from flashing firmware. Both steps are required for a complete installation. Uploading LittleFS also replaces the existing filesystem contents, so any previously stored files will be overwritten.
-
-**Updating the website**
-
-If a newer version of SaberWeb.html is released:
-
-1. Replace the existing SaberWeb.html in the data folder.
-1. Connect the ESP32.
-1. Open the project in Arduino IDE.
-1. Select Tools → ESP32 Sketch Data Upload.
-1. Wait for the upload to finish.
-
-You do not need to flash the firmware again if only the website has changed and the filesystem layout remains compatible.
-
-## 5. Restart the ESP32
-
-1.  Wait for esptool to finish and report success.
-2.  Disconnect the USB cable.
-3.  Reconnect the ESP32, or press its **EN/RESET** button.
-4.  The newly installed firmware should start.
+<!-- TODO: what to see in the serial monitor and which tests in the tests folder can be used -->
 
 ## Troubleshooting
 
-### esptool cannot connect to the ESP32
+**esptool cannot connect**
 
--   Hold down the ESP32 **BOOT** button.
--   Start the flash command while holding **BOOT**.
--   Release **BOOT** when esptool begins connecting or writing.
--   Some boards enter download mode automatically; the exact button
-    timing can vary by board.
+- Hold down the **BOOT** button, start the flash command while holding it, and release when esptool starts connecting or writing.
+- Some boards enter download mode automatically. Timing varies per board.
 
-### The serial port is missing
+**Serial port is missing**
 
--   Make sure the USB cable supports data, not just charging.
--   Try another USB cable or USB port.
--   Install the USB-to-serial driver required by your board, if needed.
--   Disconnect and reconnect the board, then check the port list again.
+- Make sure the USB cable supports data.
+- Try another cable or port.
+- Install the USB-to-serial driver for your board if needed.
 
-### The port is busy
+**Port is busy**
 
--   Close Arduino IDE's Serial Monitor.
--   Close other serial terminal applications.
--   Run the flash command again.
+- Close the Serial Monitor and other terminal programs, then try again.
 
-### Flashing fails or is unreliable
+**Flashing fails or is unreliable**
 
--   Reduce the baud rate to `115200`.
--   Try a different USB cable or port.
--   Make sure the selected port belongs to the ESP32.
--   Make sure you downloaded the merged `.bin` file, not the
-    application-only `.bin` or `.elf` file.
+- Lower the baud rate to `115200`.
+- Try another cable or port.
+- Check that the selected port belongs to the ESP32.
+- Make sure you downloaded the merged `.bin`, not the application-only `.bin` or the `.elf`.
 
-### Permission denied on Linux
+**Permission denied (Linux)**
 
-Your user may not have permission to access the serial device. Check
-your Linux distribution's serial-port permissions and make sure your
-account has access to the relevant device (often through the `dialout`
-group). Log out and back in after changing group membership.
+- Your user may lack access to the serial device. Add your account to the group that owns it (often `dialout`), then log out and in again.
+
+See also the main [Troubleshooting](Troubleshooting) page.
 
 ## Important notes
 
--   Flashing replaces the firmware currently stored on the ESP32. Back
-    up anything important before proceeding.
--   Use the merged firmware binary from the release and flash it at
-    `0x0`.
--   Do not flash the `.elf` file.
--   Do not flash the application-only `.ino.bin` at `0x0` using this
-    procedure.
--   The project describes its hardware target as an original
-    ESP32-WROOM-32. Check board compatibility before flashing a
-    different ESP32 model.
+- Flashing replaces the firmware that is currently on the ESP32.
+- Do not flash the `.elf` file.
+- Do not flash the application-only `.ino.bin` at `0x0` using this procedure.
+- Check board compatibility before flashing a different ESP32 model.
 
 ## Credits and references
 
-Firmware and project: [ESP32_Lightsaber by
-PetervanderBurgt](https://github.com/PetervanderBurgt/ESP32_Lightsaber)
+- Project: [ESP32_Lightsaber](https://github.com/PetervanderBurgt/ESP32_Lightsaber)
+- Firmware: [Releases](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases)
+- Flashing tool: [Espressif esptool](https://github.com/espressif/esptool)
+- Development environment: [Arduino IDE](https://www.arduino.cc/en/software)
 
-Download the firmware: [ESP32_Lightsaber
-Releases](https://github.com/PetervanderBurgt/ESP32_Lightsaber/releases)
+---
 
-Flashing utility: [Espressif
-esptool](https://github.com/espressif/esptool)
-
-Arduino development environment: [Arduino
-IDE](https://www.arduino.cc/en/software)
-
-The firmware filename and flashing procedure in this guide follow the
-merged-binary installation approach supplied for this project. Always
-check the release notes for any release-specific changes.
+Next: [Software: DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)

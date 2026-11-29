@@ -1,15 +1,31 @@
-1. [Home](./Home)
-    1. [Build_lightsaber](./Build)
-        1. [Software](./Software)
-           1. [ESP32](./Software-esp32)
-           2. [SD-card](./Software-sdcard)
-        2. [Blade](./Blade)
-           1. [Electrical](./Blade-electrical)
-           2. [Mechanical](./Blade-mechanical)
-        3. [Hilt](./Hilt)
-           1. [Electrical](./Hilt-electrical)
-           2. [Mechanical](./Hilt-mechanical)
-    2. [Using_lightsaber](./Using)
-        1. [Controls](./Using-controls)
-        2. [Storage](./Using-storage)
-     3. 
+**[Home](Home)**
+
+**Preparation**
+- [Before You Start](Before-You-Start)
+- [Bill of Materials](Bill-of-Materials)
+- [3D Printing](3D-Printing)
+- [Custom PCB](Custom-PCB)
+
+**Building the lightsaber**
+- [Overview](Building-the-Lightsaber)
+- Software
+  - [ESP32](Software-ESP32)
+  - [DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)
+- Hilt
+  - [Electrical](Hilt-Electrical)
+  - [Mechanical](Hilt-Mechanical)
+- Blade
+  - [Electrical](Blade-Electrical)
+  - [Mechanical](Blade-Mechanical)
+- [Final Assembly and Testing](Final-Assembly-and-Testing)
+- [Troubleshooting](Troubleshooting)
+
+**Using the lightsaber**
+- [Overview](Using-the-Lightsaber)
+- [Controls](Controls)
+- [Configuration](Configuration)
+- [Storage](Storage)
+
+**Project**
+- [Software Architecture](Software-Architecture)
+- [Credits and License](Credits-and-License)
