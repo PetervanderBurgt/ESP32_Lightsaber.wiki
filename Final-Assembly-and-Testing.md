@@ -5,6 +5,7 @@
 <!-- TODO -->
 
 ## Test checklist
+<!-- TODO, the following needs to be added calibration check, config menu, web config, blaster and lockup. "Color can be switched" should say it is done in the menu or on the web page.-->
 
 - [ ] Boot sound plays
 - [ ] Blade turns on and off with sound

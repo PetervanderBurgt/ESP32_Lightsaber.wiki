@@ -6,6 +6,7 @@
 
 | Feature | Description |
 |---|---|
+<!-- TODO add the proper features like blaster, lockup, tip melt, config menu and web page -->
 | LED Blade | Controls a 100-LED lightsaber blade |
 | Sound Effects | Boot, ignition, shutdown, humming, swing and clash sounds |
 | Motion Detection | Uses an MPU6050 accelerometer/gyroscope to detect movement |
