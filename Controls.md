@@ -105,6 +105,8 @@ The colours used for the blade, clash and blaster effects can also be changed in
 
 **Long press the main button.** The blade retracts from the tip towards the hilt in about 0.8 seconds and the power-off sound plays. The saber is then **Off** again.
 
+Use the slide switch to turn the entire lightsaber of, the buttons should now light turn off.
+
 ## Tips
 
 - **Nothing happens when I press a button:** check the state. The main button needs the saber to be off and finished booting, or on with a resting blade. During effects, ignition and retraction the buttons are ignored.
