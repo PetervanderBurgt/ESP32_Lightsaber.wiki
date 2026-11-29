@@ -15,4 +15,6 @@ See [3D Printing](3D-Printing).
 
 <!-- TODO -->
 
-Next: [Blade: Electrical](Blade-Electrical)
+---
+
+Previous: [Software: MPU6050 Calibration](Software-MPU-Calibration) · Next: [Blade: Electrical](Blade-Electrical)

@@ -16,9 +16,9 @@ Files are in the [`3D Print Files`](https://github.com/PetervanderBurgt/ESP32_Li
 
 ## Print settings
 
-For 3D printing the standard Bambu Lab PLA profiles were used on `0.20mm Standard @BBL A1` Profile.
+For 3D printing the standard Bambu Lab PLA and PETG profiles were used on `0.20mm Standard @BBL A1` Profile.
 The only difference is that for the following files (Tree) Support was enabled:
-- Lightsaber carriage bottom.stl
+- Lightsaber carriage top.stl
 - Lightsaber carriage bottom.stl
 - Blade Stopper Top.stl (Even better to use PLA as support material, so there can be a zero mm gap)
 - Bottom Sleeve.stl

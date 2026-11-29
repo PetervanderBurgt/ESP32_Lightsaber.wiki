@@ -17,3 +17,6 @@
 - [ ] Battery charges
 
 Problems? See [Troubleshooting](Troubleshooting).
+---
+
+Previous: [Blade: Mechanical](Blade-Mechanical)

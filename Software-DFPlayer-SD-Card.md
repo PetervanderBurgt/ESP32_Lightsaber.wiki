@@ -13,9 +13,6 @@ This page explains how to prepare the SD card and load the sound files for the D
 - A computer with an SD card reader
 - The default sound and config files from the [`DF_Player_mini_sounds`](https://github.com/PetervanderBurgt/ESP32_Lightsaber/tree/main/DF_Player_mini_sounds) folder
 - One or more sound font folders
-- A jukebox folder, if you use the jukebox feature
-
-<!-- CHECK: this procedure follows FX-SaberOS. Verify that the folder structure, the SoundFontConverter and the Soundfont.h jukebox configuration apply to ESP32_Lightsaber, and adjust the wording where they do not. -->
 
 ## 1. Prepare your sound files
 
@@ -46,13 +43,11 @@ No specific MP3 bitrate, sample rate or channel settings are documented here. If
 Create a working folder and add:
 
 1. **Config sounds**: the `config-sounds` folder from the default package. Used for the configuration menu.
-2. **Jukebox** (optional): only if you use the jukebox feature and have configured its files in `Soundfont.h`.
-3. **Sound fonts**: each in its own folder, as many as you want.
+2. **Sound fonts**: each in its own folder, as many as you want.
 
 ```text
 SD-card-preparation/
 ├── config-sounds/
-├── jukebox/                 (optional)
 ├── SoundFont-1/
 │   ├── boot...
 │   ├── poweron...
@@ -83,8 +78,7 @@ Do not rename files or folders unless you know the configuration supports it.
 The order matters, because the DFPlayer identifies files by the order in which they were written to the card. **Drag each folder onto the card. Do not use copy and paste.**
 
 1. Drag the **config-sounds** folder onto the card and wait for it to finish.
-2. If you use it, drag the **jukebox** folder onto the card and wait.
-3. Drag each **sound font folder** onto the card, one at a time, in the order you want them to appear. Wait for each one to finish.
+2. Drag each **sound font folder** onto the card, one at a time, in the order you want them to appear. Wait for each one to finish.
 
 Do not rename or rearrange files after copying them.
 
@@ -100,7 +94,6 @@ If sounds do not work, check that:
 - every sound font is in its own folder
 - the files have the expected names and numbering
 - the audio files are in a compatible format
-- the jukebox folder is only present if jukebox support is configured
 - the DFPlayer is an original, not a clone
 
 See also [Troubleshooting](Troubleshooting).
@@ -119,4 +112,4 @@ The sounds and this procedure are based on the FX-SaberOS project:
 
 ---
 
-Previous: [Software: ESP32](Software-ESP32) · Next: [Hilt: Electrical](Hilt-Electrical)
+Previous: [Software: ESP32](Software-ESP32) · Next: [Software: MPU6050 Calibration](Software-MPU-Calibration)

@@ -151,6 +151,4 @@ See also the main [Troubleshooting](Troubleshooting) page.
 
 ---
 
-Next: [Blade: Mechanical](Blade-Mechanical)
-
-May the Force be with you!
+Previous: [Hilt: Mechanical](Hilt-Mechanical) · Next: [Blade: Mechanical](Blade-Mechanical)

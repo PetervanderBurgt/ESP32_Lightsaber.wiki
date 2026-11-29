@@ -298,4 +298,4 @@ See also the main [Troubleshooting](Troubleshooting) page.
 
 ---
 
-Next: [Software: DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)
+Previous: [Hilt: Electrical](Hilt-Electrical) · Next: [Software: DFPlayer Mini SD Card](Software-DFPlayer-SD-Card)

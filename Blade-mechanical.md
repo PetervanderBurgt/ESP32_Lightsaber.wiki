@@ -4,8 +4,6 @@
 
 This page covers the mechanical assembly of the blade: putting the LED strips into the diffusion tube, wrapping it in clear foil, installing the assembly in the acrylic tube and fitting the blade stoppers. Do the electrical work first: [Blade: Electrical](Blade-Electrical).
 
-<!-- CHECK: the BOM lists an acrylic (acrylate) tube; the original text said polycarbonate. Make sure these match. -->
-
 ## Materials and tools
 
 **Components**

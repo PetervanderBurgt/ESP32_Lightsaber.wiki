@@ -115,4 +115,4 @@ See also the main [Troubleshooting](Troubleshooting) page.
 
 ---
 
-Previous: [Hilt: Electrical](Hilt-Electrical) · Next: [Hilt: Mechanical](Hilt-Mechanical)
+Previous: [Software: DFPlayer Mini SD Card](Software-DFPlayer-SD-Card) · Next: [Hilt: Mechanical](Hilt-Mechanical)
