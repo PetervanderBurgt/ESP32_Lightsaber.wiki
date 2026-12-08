@@ -39,7 +39,7 @@ For testing you also need either the finished hilt electronics with the firmware
 2. Check that both strips are undamaged and that all LEDs are intact.
 3. Identify the **+5V**, **GND** and **data** pads on each strip.
 4. Identify the **data direction**. Addressable strips only work in one direction, usually marked with an arrow.
-5. Decide the orientation of both strips and which end connects to the blade connector.
+5. The supported configuration is two have two blades connected in parallel, so the grounds are connected, 5v is connected and data in is connected.
 6. Confirm that the strips are compatible with the controller, as described in [Software: ESP32](Software-ESP32).
 
 > Never assume that pads in a similar position have the same function. Always check the markings on your own strips.
@@ -47,54 +47,12 @@ For testing you also need either the finished hilt electronics with the firmware
 ## 2. Solder the LED strips
 
 1. Identify the matching solder pads on both strips.
+   1. We will connect Ground to Ground, 5V to 5V, and data in to data in.
 2. Cut the connecting wires to length and strip the ends.
-3. Tin the pads and the wire ends.
-4. Solder the connections according to your wiring diagram.
-5. Check each joint for bridges between neighbouring pads and for loose wires.
-6. Insulate exposed connections with heat-shrink tubing where possible.
-
-<!-- TODO: describe how the two strips are connected to each other (power / data) and add photos -->
-
-**Check before connecting anything**
-
-- [ ] Continuity of every intended connection
-- [ ] No short between +5V and GND
-- [ ] Polarity is correct
-- [ ] Data connection is on the correct pad and in the correct direction
-
-## 3. Prepare the blade connector
-
-The GX12 P3 connector has three terminals. Based on the power and data needs of the strips, these are normally **+5V**, **GND** and **data**, but verify this against the pinout of the connector on the hilt.
-
-1. Obtain or draw the pinout of the connector.
-2. Identify the +5V, GND and data terminals.
-3. Check that the pinout matches the male connector on the hilt. A mismatch can damage the electronics.
-
-> Do not rely on pin position or wire colour alone. Use a multimeter to confirm what each terminal is connected to.
-
-## 4. Solder the blade connector
-
-1. Cut the wires to length. Leave enough slack that the connection is not under tension once the blade is assembled.
-2. Solder each wire to the correct terminal according to your verified wiring diagram.
-3. Insulate the connections.
-4. Inspect the joints.
-
-**Check before connecting to the hilt**
-
-- [ ] +5V and GND are on the correct terminals
-- [ ] Data is on the correct terminal
-- [ ] No short circuits between terminals
-- [ ] Pinout matches the hilt connector
-
-## 5. Glue the two LED strips together
-
-Only do this after both strips have been wired and tested electrically (see the checks above).
-
-1. Check the orientation of both strips.
-2. Align them so that the LEDs line up.
-3. Make sure the wires are not under tension.
-4. Apply an adhesive that is compatible with the strip material.
-5. Press the strips together and keep them aligned while the adhesive cures, following the adhesive's instructions.
+   1. One strip will use wires of 2cm (ends stripped about 2mm each)
+   2. The other strip will use wires of 1.5 cm (ends stripped about 2mm each)
+   3. Use easy to identify wires, black or white for ground, orange or red for 5V and green for data.
+3. Solder the wires to the strips. Same length ones on each strip
 
 **Important**
 
@@ -102,8 +60,37 @@ Only do this after both strips have been wired and tested electrically (see the 
 - Keep solder pads and contacts free from glue.
 - Avoid pressing hard on the LEDs.
 - Make sure the adhesive does not damage the strip insulation.
+  
+## 3. Prepare the blade connector
 
-<!-- TODO: adhesive that was used, photos -->
+The GX12 P3 Female connector has three terminals. 
+1. You first will need to unscrew the black plastic part frome the metal housing.
+2. Add the blade stopper bottom on the black plastic connector with the flush side to the plastic black connector, and the non-flush side to the terminal ends.
+
+## 4. Solder the blade connector
+
+1. Get the led strips that you have soldered
+2. Solder the connections according to your wiring diagram.
+   1. Solder the wires to the strips.
+   2. Solder the wires to the female gx12-3P connecter like this:
+
+| LED Strip Connection | GX-12 3P Connection |
+| --------- | ------- |
+| 5V | 2 |
+| GND | 1 |
+| Data In | 3 |
+
+![GX12-3 Female Connector Image](Media/blade/GX12_P3_Female_Connector.jpg)
+
+## 5. Glue the two LED strips together
+
+Only do this after both strips have been wired and tested electrically (see the checks above).
+
+1. Check the orientation of both strips.
+2. Align them so that the LEDs do not line up and they are staggered.
+3. Make sure the wires are not under tension.
+4. Remove the adhesive protector and stick them togethger..
+5. Press the strips together and keep them aligned while the adhesive cures.
 
 ## 6. Electrical test
 
@@ -118,7 +105,7 @@ Only do this after both strips have been wired and tested electrically (see the 
 
 **Power-on test**
 
-- [ ] Connect through a current-limited supply, or through the hilt electronics
+- [ ] Connect through a current-limited supply, or through the hilt electronics or a test setup.
 - [ ] All LEDs light up
 - [ ] Both strips work
 - [ ] LED effects work (for example colours and the blade on/off animation)
