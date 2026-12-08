@@ -80,7 +80,7 @@ The GX12 P3 Female connector has three terminals.
 | Data In              | 3                   |
 
 ![PCBTop](Media/PCB/PCB_PCB_ESP32-Lightsaber-With-Power_Top_Silk.png)
-![GX12_3_Female_Connector](Media/blade/GX12_P3_Female_Connector.png)
+![GX12_3_Female_Connector](Media/Blade/GX12_P3_Female_Connector.png)
 
 ## 5. Glue the two LED strips together
 
