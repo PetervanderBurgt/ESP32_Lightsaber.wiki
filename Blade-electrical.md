@@ -79,7 +79,7 @@ The GX12 P3 Female connector has three terminals.
 | GND                  | 1                   |
 | Data In              | 3                   |
 
-![GX12-3 Female Connector](Media/blade/GX12_P3_Female_Connector.jpg)
+![GX12-3 Female Connector](Media/blade/GX12_P3_Female_Connector.png)
 
 ## 5. Glue the two LED strips together
 
