@@ -25,9 +25,13 @@ See [3D Printing](3D-Printing) for the printed parts.
 - Measuring tape
 - Utility knife
 - Suitable adhesive (only if needed)
+  - Hot glue will work great
 - Cleaning cloth
 - Tweezers (optional)
 - Protective gloves (optional)
+
+<!-- TODO: photos of each step -->
+
 
 ## 1. Put the LED strips in the diffusion tube
 
@@ -54,6 +58,7 @@ The foil keeps everything together and helps when sliding the assembly into the 
 
 1. Cut a suitable length of foil.
 2. Wrap it evenly around the tube.
+   1. A bit of simple clear tape at three places could help.
 3. Keep it fairly tight so nothing shifts, but not so tight that the tube or LEDs are compressed.
 4. Overlap the foil enough that it stays closed.
 5. Check for wrinkles, loose sections and uneven spots.
@@ -98,20 +103,21 @@ Sanding the outside of the tube gives a more diffused, matte blade.
 1. Check that it fits the tube.
 2. Make sure the assembly does not block it.
 3. Fit it evenly and securely.
+   1. A bit of hot glue can help keep it there.
 
 **Bottom stopper**
 
 1. Check that it fits the tube.
 2. Make sure the wiring and connector are positioned correctly and no wires are trapped.
 3. Fit it carefully and check that it sits securely and the connector remains accessible.
+4. Fit it evenly and securely.
+   1. A bit of hot glue can help keep it there.
 
 **Important**
 
 - Do not use excessive force on the acrylic tube.
 - Keep the wiring free from mechanical stress.
 - Only use adhesive if the stopper design requires it and it is compatible with the materials.
-
-<!-- TODO: photos of each step -->
 
 ## 6. Final mechanical inspection
 
