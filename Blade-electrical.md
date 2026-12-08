@@ -71,14 +71,13 @@ The GX12 P3 Female connector has three terminals.
 
 1. Get the led strips that you have soldered
 2. Solder the connections according to your wiring diagram.
-   1. Solder the wires to the strips.
-   2. Solder the wires to the female gx12-3P connecter like this:
+   1. Solder the wires of both led strips to the female gx12-3P connecter like this:
 
 | LED Strip Connection | GX-12 3P Connection |
 | --------- | ------- |
-| 5V | 2 |
-| GND | 1 |
-| Data In | 3 |
+| 5V        | 2       |
+| GND       | 1       |
+| Data In   | 3       |
 
 ![GX12-3 Female Connector Image](Media/blade/GX12_P3_Female_Connector.jpg)
 
