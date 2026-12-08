@@ -21,10 +21,8 @@ The blade consists of two COB LED strips that are wired to a 3-pin GX12 connecto
 | COB LED strip, 100 LEDs/m, 5 mm wide, 1 m (2x) | Blade illumination |
 | GX12 P3 connector, female | Connects the blade to the hilt |
 | Electrical wire | Connects the strips to the connector |
-| Heat-shrink tubing | Insulates solder joints |
-| Adhesive | Glues the two strips together |
 
-For testing you also need either the finished hilt electronics with the firmware flashed (see [Software: ESP32](Software-ESP32)), or a current-limited 5 V bench supply.
+For testing you also need either the finished hilt electronics with the firmware flashed (see [Software: ESP32](Software-ESP32)), or another 5V Led strip capable device.
 
 **Tools**
 
