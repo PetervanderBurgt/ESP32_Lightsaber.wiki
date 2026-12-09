@@ -52,6 +52,9 @@ For testing you also need either the finished hilt electronics with the firmware
    2. The other strip will use wires of 1.5 cm (ends stripped about 2mm each)
    3. Use easy to identify wires, black or white for ground, orange or red for 5V and green for data.
 3. Solder the wires to the strips. Same length ones on each strip
+   
+![Wire-ledstrip-connection](Media/Blade/Electrical/Wire-ledstrip-connection.jpeg)
+
 
 **Important**
 
@@ -78,7 +81,10 @@ The GX12 P3 Female connector has three terminals.
 | GND                  | 1                   |
 | Data In              | 3                   |
 
-![GX12_3_Female_Connector](Media/Blade/GX12_P3_Female_Connector.png)
+![GX12_3_Female_Connector](Media/Blade/Electrical/GX12_P3_Female_Connector.png)
+![bottom-5v](Media/Blade/Electrical/bottom-5v.jpeg)
+![bottom-data](Media/Blade/Electrical/bottom-data.jpeg)
+![bottom-gnd](Media/Blade/Electrical/bottom-gnd.jpeg)
 
 ## 5. Glue the two LED strips together
 

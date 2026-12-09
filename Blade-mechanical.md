@@ -15,7 +15,6 @@ This page covers the mechanical assembly of the blade: putting the LED strips in
 | Clear foil | Wraps and holds the diffusion tube |
 | Acrylic tube, transparent, 1000 x 25 x 2 mm | Outer blade |
 | Blade stopper top (3D printed) | Closes the tip of the blade |
-| Blade stopper bottom (3D printed) | Closes and secures the base of the blade |
 
 See [3D Printing](3D-Printing) for the printed parts.
 
@@ -30,10 +29,63 @@ See [3D Printing](3D-Printing) for the printed parts.
 - Tweezers (optional)
 - Protective gloves (optional)
 
-<!-- TODO: photos of each step -->
+
+## 1. Wrap the diffusion tube in clear foil
+
+The foil keeps everything together and helps when sliding the assembly into the outer tube.
+
+1. Cut a suitable length of foil.
+   1. The width was good for me, I just cut it to length
+2. Wrap it evenly around the tube.
+   1. A bit of simple clear tape at three places could help.
+3. Keep it fairly tight so nothing shifts, but not so tight that the tube or LEDs are compressed.
+4. Overlap the foil enough that it stays closed.
+5. Check for wrinkles, loose sections and uneven spots.
+
+![wrap-clear-foil](Media/Blade/Mechanical/wrap-clear-foil.jpeg)
+![wrap-clear-foil-tape](Media/Blade/Mechanical/wrap-clear-foil-tape.jpeg)
 
 
-## 1. Put the LED strips in the diffusion tube
+**Important**
+
+- Use clear foil that does not interfere with the light.
+- Do not cover the connection points.
+- Avoid too many layers, as they make insertion difficult.
+
+## 2. Optional: sand the outer tube
+
+Sanding the outside of the tube gives a more diffused, matte blade.
+
+1. Clean the outside of the tube.
+2. Lightly sand it with fine-grit sandpaper.
+3. Work evenly along the full length with consistent, light pressure.
+4. Wipe away the dust with a soft, clean cloth.
+5. Check that the finish is uniform.
+
+![sand-tube](Media/Blade/Mechanical/sand-tube.jpeg)
+
+
+> Sanding is permanent and cannot easily be undone. Test on a small area, or on an offcut, before treating the whole tube. Sand the outside only.
+
+## 3. Put the blade assembly in the tube
+
+1. Check that the inside of the tube is clean and free of debris.
+2. Check that the wrapped assembly fits.
+3. Align the assembly with the tube and slide it in carefully.
+4. Make sure it does not twist or fold.
+5. Check that the LEDs are positioned correctly along the length.
+6. Make sure the wiring and connector remain accessible at the bottom.
+
+![insert-assembly-in-tube](Media/Blade/Mechanical/insert-assembly-in-tube.jpeg)
+
+
+**Important**
+
+- Never force the assembly into the tube.
+- Do not compress it excessively.
+- Make sure no wires get trapped or pinched.
+
+## 4. Put the LED strips in the diffusion tube
 
 The diffusion tube supports the strips, keeps them in position and softens the light.
 
@@ -44,6 +96,10 @@ The diffusion tube supports the strips, keeps them in position and softens the l
 5. Keep the strips aligned and make sure the wires are not pulled or squeezed.
 6. Check that the assembly is fully inside the tube.
 
+![insert-leds1](Media/Blade/Mechanical/insert-leds1.jpeg)
+![insert-leds2](Media/Blade/Mechanical/insert-leds2.jpeg)
+
+
 **Important**
 
 - Do not stretch the tube excessively.
@@ -51,50 +107,6 @@ The diffusion tube supports the strips, keeps them in position and softens the l
 - Protect the solder joints.
 - Make sure the tube does not block the light.
 - Keep the assembly straight.
-
-## 2. Wrap the diffusion tube in clear foil
-
-The foil keeps everything together and helps when sliding the assembly into the outer tube.
-
-1. Cut a suitable length of foil.
-2. Wrap it evenly around the tube.
-   1. A bit of simple clear tape at three places could help.
-3. Keep it fairly tight so nothing shifts, but not so tight that the tube or LEDs are compressed.
-4. Overlap the foil enough that it stays closed.
-5. Check for wrinkles, loose sections and uneven spots.
-
-**Important**
-
-- Use clear foil that does not interfere with the light.
-- Do not cover the connection points.
-- Avoid too many layers, as they make insertion difficult.
-
-## 3. Optional: sand the outer tube
-
-Sanding the outside of the tube gives a more diffused, matte blade.
-
-1. Clean the outside of the tube.
-2. Lightly sand it with fine-grit sandpaper.
-3. Work evenly along the full length with consistent, light pressure.
-4. Wipe away the dust with a soft, clean cloth.
-5. Check that the finish is uniform.
-
-> Sanding is permanent and cannot easily be undone. Test on a small area, or on an offcut, before treating the whole tube. Sand the outside only.
-
-## 4. Put the blade assembly in the tube
-
-1. Check that the inside of the tube is clean and free of debris.
-2. Check that the wrapped assembly fits.
-3. Align the assembly with the tube and slide it in carefully.
-4. Make sure it does not twist or fold.
-5. Check that the LEDs are positioned correctly along the length.
-6. Make sure the wiring and connector remain accessible at the bottom.
-
-**Important**
-
-- Never force the assembly into the tube.
-- Do not compress it excessively.
-- Make sure no wires get trapped or pinched.
 
 ## 5. Fit the blade stoppers
 
@@ -104,6 +116,9 @@ Sanding the outside of the tube gives a more diffused, matte blade.
 2. Make sure the assembly does not block it.
 3. Fit it evenly and securely.
    1. A bit of hot glue can help keep it there.
+   
+![glue-top](Media/Blade/Mechanical/glue-top.jpeg)
+
 
 **Bottom stopper**
 
@@ -112,6 +127,8 @@ Sanding the outside of the tube gives a more diffused, matte blade.
 3. Fit it carefully and check that it sits securely and the connector remains accessible.
 4. Fit it evenly and securely.
    1. A bit of hot glue can help keep it there.
+   
+![glue-bottom](Media/Blade/Mechanical/glue-bottom.jpeg)
 
 **Important**
 
