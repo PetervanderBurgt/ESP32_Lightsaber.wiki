@@ -8,8 +8,6 @@ This page covers the electrical assembly of the blade: preparing and soldering t
 
 The blade consists of two COB LED strips that are wired to a 3-pin GX12 connector. This connector plugs into the matching connector on the hilt (see [Hilt: Electrical](Hilt-Electrical)), which supplies power and the data signal from the ESP32.
 
-<!-- TODO: photos of each step -->
-
 > **Why 100 LEDs/m?** Strips with 160 LEDs/m were tried, but they drew too much power for this build. Use the 100 LEDs/m strips listed in the [Bill of Materials](Bill-of-Materials).
 
 ## Materials and tools
