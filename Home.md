@@ -2,7 +2,7 @@
 
 A lightsaber built around an ESP32 and FreeRTOS tasks, with sound, motion detection, addressable LEDs and a web page for settings. Inspired by [FX SaberOS](https://github.com/Protonerd/FX-SaberOS).
 
-<!-- TODO: add photo / GIF from the Media folder -->
+![Done1](Media/Final_Assembly/Done1.jpeg) ![Done2](Media/Final_Assembly/Done2.jpeg)
 
 ## Where do I start?
 
