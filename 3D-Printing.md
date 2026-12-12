@@ -4,15 +4,15 @@ Files are in the [`3D Print Files`](https://github.com/PetervanderBurgt/ESP32_Li
 
 ## Parts
 
-| Part | Qty | Notes |
-| ---- | --- | ----- |
-| Lightsaber Carriage Top | 1 | Bambu Lab PLA Basic Black (10101) |
-| Lightsaber Carriage Bottom | 1 | Bambu Lab PLA Basic Black (10101) |
-| Bottom Sleeve | 1 | Bambu Lab PLA Basic Silver (10102) |
-| Top Sleeve Bottom | 1 | Bambu Lab PLA Basic Silver (10102) |
-| Top Sleeve Top | 1 | Bambu Lab PLA Basic Silver (10102) |
-| Blade Stopper Top | 1 | Bambu Lab PETG Translucent Clear (32101) |
-| Blade Stopper Bottom | 1 | Bambu Lab PETG Translucent Clear (32101) |
+| Part                          | Qty   | Notes                                     |
+| ----------------------------- | ----- | ----------------------------------------- |
+| Lightsaber Carriage Top       | 1     | Bambu Lab PLA Basic Black (10101)         |
+| Lightsaber Carriage Bottom    | 1     | Bambu Lab PLA Basic Black (10101)         |
+| Bottom Sleeve                 | 1     | Bambu Lab PLA Basic Silver (10102)        |
+| Top Sleeve Bottom             | 1     | Bambu Lab PLA Basic Silver (10102)        |
+| Top Sleeve Top                | 1     | Bambu Lab PLA Basic Silver (10102)        |
+| Blade Stopper Top             | 1     | Bambu Lab PETG Translucent Clear (32101)  |
+| Blade Stopper Bottom          | 1     | Bambu Lab PETG Translucent Clear (32101)  |
 
 ## Print settings
 

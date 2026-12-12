@@ -84,16 +84,15 @@ Prepare the following modules:
 
 - Battery charging module.
 - 5V boost converter.
-- ESP32 development board.
+- Wemos D1 mini ESP32 development board.
 - MPU6050 module.
 - DFPlayer Mini.
 
-1. Check the pin labels on each module.
-2. Identify the correct header orientation.
+1. Identify the correct header orientation.
    1. Please check this in the completed images above
-3. Insert the headers into the module.
-4. Make sure the headers are straight and properly aligned.
-5. Solder the headers to the module.
+2. Insert the headers into the module.
+3. Make sure the headers are straight and properly aligned.
+4. Solder the headers to the module.
 6. Inspect the solder joints for bridges or incomplete connections.
 
 **Important**
@@ -110,14 +109,18 @@ The charging module connects directly to the 18650 battery. The battery also sup
 
 The boost converter provides the regulated 5V supply used by the ESP32, DFPlayer Mini and blade LEDs.
 
-<!-- TODO: power circuit diagram -->
+![charger-switch-battery](Media/Hilt/Electrical/charger-switch-battery.jpeg)
 
 ### 3.1 Install the battery holder
 
 1. Identify the positive (+) and negative (-) wires of the battery holder.
-2. Solder the wires to their designated PCB connections.
-3. Inspect both solder joints.
-4. Use a multimeter to verify the polarity.
+2. Make sure you cut the batteryholder wires short, but not too short as you want to have some room to move the batteryholder out of the way if you need to upload code to the esp32.
+   1. cutting them to about 15mm and stripping about 3mm should be good.
+3. Solder the wires to their designated PCB connections.
+4. Inspect both solder joints.
+5. Use a multimeter to verify the polarity.
+
+![batteryholder](Media/Hilt/Electrical/batteryholder.jpeg)
 
 ### 3.2 Install the charging module
 
@@ -140,10 +143,15 @@ Make sure the charging module is suitable for the selected 18650 battery and its
 
 1. Take the prepared boost converter.
 2. Align its headers with the designated PCB connections.
-3. Verify the input and output orientation.
+3. Verify the input and output orientation, as well as the polarity.
+   1. **Doing this wrong, could potentially damage the entire circuit, and desoldering something is not fun!**
 4. Solder the module to the PCB.
 
 The boost converter supplies the regulated 5V rail for the ESP32, DFPlayer Mini and blade connector.
+
+![Boost-converter](Media/Hilt/Electrical/boost.jpeg)
+
+**Do not solder any of the other components yet.**
 
 ## 4. Test the power circuit
 
@@ -195,7 +203,36 @@ If the converter has an adjustable output, configure and verify it before connec
 
 Only continue once the power circuit has passed these checks.
 
-## 5. Install the ESP32
+
+## 5. Connect the buttons
+
+The two buttons use special connectors with six wires each.
+We solder this first, because it will be covered by the ESP32.
+
+1. Identify the two button connectors.
+2. Check the wire arrangement against the button wiring diagram.
+3. Identify the corresponding six PCB connections for each button.
+4. Prepare the wires to the required length.
+5. Strip the wire ends.
+6. Solder the wires to the designated PCB connections.
+   1. **Make sure to solder the button wires to the bottom of the PCB.**
+7. Verify that both button connectors are wired correctly.
+8. Inspect all solder joints.
+
+| PCB connection | Button Connection | Wire Color in Images |
+| -------------- | ----------------- | -------------------- |
+| Button GND     | 1                 | Yellow               |
+| Button SW      | 2                 | White                |
+| LED Blue -     | 3                 | Blue                 |
+| LED Green -    | 4                 | Green                |
+| LED Red -      | 5                 | Red                  |
+| LED 3V3 +      | 6                 | Black                |
+
+![buttonwire1](Media/Hilt/Electrical/buttonwire1.jpeg)
+![buttonwire2](Media/Hilt/Electrical/buttonwire2.jpeg)
+
+
+## 6. Install the ESP32
 
 The ESP32 is the main controller of the lightsaber.
 
@@ -205,21 +242,10 @@ The ESP32 is the main controller of the lightsaber.
 4. Solder the module to the PCB.
 5. Inspect all solder joints.
 
-**Initial test**
+![ESP32](Media/Hilt/Electrical/ESP32.jpeg)
 
-1. Connect the ESP32 to a computer using USB.
-2. Upload a basic test program or the lightsaber firmware.
-3. Verify that the ESP32 starts correctly.
-4. Check that it communicates over the serial interface.
-5. Disconnect USB before continuing.
 
-The PCB supplies the ESP32 through the 5V power rail. Verify that the board is designed to accept 5V on its designated input.
-
-<!-- TODO: photo of ESP32 installed -->
-
-See Software: ESP32 for firmware installation and configuration.
-
-## 6. Install the MPU6050
+## 7. Install the MPU6050
 
 The MPU6050 detects movement and orientation changes.
 
@@ -229,17 +255,9 @@ The MPU6050 detects movement and orientation changes.
 4. Solder the module to the PCB.
 5. Inspect the solder joints.
 
-**Testing**
+![MPU](Media/Hilt/Electrical/MPU.jpeg)
 
-1. Power on the ESP32 and MPU6050.
-2. Run the sensor test program.
-3. Check whether the ESP32 detects the MPU6050 over I2C.
-4. Verify that acceleration and gyroscope readings are received.
-5. Move the hilt and confirm that the sensor readings change.
-
-<!-- TODO: photo of MPU6050 installed -->
-
-## 7. Install the DFPlayer Mini
+## 8. Install the DFPlayer Mini
 
 The DFPlayer Mini handles sound playback.
 
@@ -249,35 +267,24 @@ The DFPlayer Mini handles sound playback.
 4. Solder the module to the PCB.
 5. Inspect the solder joints.
 
+![dfplayer](Media/Hilt/Electrical/dfplayer.jpeg)
+
+
 ### Connect the speaker
 
 The speaker is connected directly to the DFPlayer Mini.
 
 1. Identify the speaker terminals.
 2. Cut two wires to the required length.
-3. Strip approximately 2mm of insulation from each end.
-4. Solder one wire to each speaker terminal.
-5. Connect the other ends to the designated speaker connections on the PCB.
-6. Inspect the solder joints.
+   1. The wires should be about 50mm long.
+   2. Strip approximately 3mm of insulation from each end.
+3. Solder one wire to each speaker terminal.
+4. Connect the other ends to the designated speaker connections on the PCB.
+5. Inspect the solder joints.
 
-<!-- TODO: photo of speaker wiring -->
+![speaker](Media/Hilt/Electrical/speaker.jpeg)
 
-**Testing**
-
-1. Prepare a microSD card with compatible audio files.
-2. Insert the card into the DFPlayer Mini.
-3. Power on the system.
-4. Send a playback command from the ESP32.
-5. Verify that the speaker produces sound.
-6. Test volume control and track selection.
-
-**Important**
-
-The speaker must be connected to the DFPlayer Mini's designated speaker output terminals. Do not connect it to the ESP32 or directly to the 5V power rail.
-
-See Software: ESP32 for the audio configuration.
-
-## 8. Install the blade connector
+## 9. Install the blade connector
 
 The blade connects to the hilt through a 3-pin GX12 connector.
 
@@ -285,6 +292,8 @@ The hilt uses the male connector to connect to the female connector installed on
 
 1. Identify the three connector terminals.
 2. Check the connector orientation and pin numbering.
+   1. **Check the photos below!**
+   2. **Make sure that the notch points towards the bottom!**
 3. Solder the connector to the designated PCB connections.
 4. Inspect the solder joints.
 
@@ -296,9 +305,10 @@ The pinout must match the one used in Blade: Electrical.
 | +5V              | 2                  |
 | Data             | 3                  |
 
-<!-- TODO: photo of GX12 male connector -->
 
-<!-- TODO: photo of connector installed on PCB -->
+![GX12-Top](Media/Hilt/Electrical/gx12-top.jpeg)
+![GX12-Bottom](Media/Hilt/Electrical/gx12-bottom.jpeg)
+
 
 **Important**
 
@@ -306,34 +316,6 @@ The pinout must match the one used in Blade: Electrical.
 - Ensure that the data connection reaches the correct ESP32 output.
 - Check for shorts between +5V and GND.
 
-## 9. Connect the buttons
-
-The two buttons use special connectors with six wires each.
-
-1. Identify the two button connectors.
-2. Check the wire arrangement against the button wiring diagram.
-3. Identify the corresponding six PCB connections for each button.
-4. Prepare the wires to the required length.
-5. Strip the wire ends.
-6. Solder the wires to the designated PCB connections.
-7. Verify that both button connectors are wired correctly.
-8. Inspect all solder joints.
-
-<!-- TODO: photo of six-wire button connector -->
-
-<!-- TODO: button wiring diagram -->
-
-**Important**
-
-Do not assume that the wire colours or pin order are identical between button assemblies. Always verify the wiring against the diagram.
-
-**Testing**
-
-1. Power on the ESP32.
-2. Run the button test firmware.
-3. Press each button individually.
-4. Verify that the correct input is detected.
-5. Check that all button functions work as expected.
 
 ## 10. Final electrical inspection
 
@@ -424,4 +406,4 @@ See also the main Troubleshooting page.
 
 ---
 
-Previous: Hilt: Mechanical · Next: Blade: Electrical
+ Next: [Software: MPU6050 Calibration](Software-MPU-Calibration)
