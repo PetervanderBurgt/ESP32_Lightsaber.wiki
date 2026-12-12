@@ -137,8 +137,6 @@ The merged binary is flashed at address `0x0` and contains the bootloader, parti
 
 Always check the release notes in case a release uses a different layout.
 
-<!-- TODO: does the merged binary include the LittleFS web page? If not, add a littlefs.bin to the release and document its flash offset here. -->
-
 > **Settings web page:** the merged binary contains the firmware only. Unless the release notes say otherwise, the settings web page lives in LittleFS and needs a separate upload, which is described in [A5](#a5-upload-the-web-page-littlefs). That step needs the Arduino IDE, the board package and the LittleFS plugin from Option A.
 
 ### B2. Install or locate esptool
