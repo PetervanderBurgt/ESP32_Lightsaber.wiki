@@ -10,7 +10,7 @@ The lightsaber has two buttons, the **main button** and the **secondary button**
 | ------ | --- |
 | **Click** | Press and release quickly |
 | **Double click** | Two quick clicks in a row |
-| **Long press** | Hold the button for about half a second or longer |
+| **Long press** | Hold the button for about half a second or longer (400ms) |
 
 - Because the saber has to wait to see whether a second click follows, a single click reacts after a short delay (about 0.2 seconds). This is normal.
 - A long press acts the moment the long press is recognised, not when you release the button. The one exception is lockup, which ends when you release the button.
@@ -105,7 +105,7 @@ The colours used for the blade, clash and blaster effects can also be changed in
 
 **Long press the main button.** The blade retracts from the tip towards the hilt in about 0.8 seconds and the power-off sound plays. The saber is then **Off** again.
 
-Use the slide switch to turn the entire lightsaber of, the buttons should now light turn off.
+Use the slide switch to turn the entire lightsaber off; the buttons should now light turn off.
 
 ## Tips
 

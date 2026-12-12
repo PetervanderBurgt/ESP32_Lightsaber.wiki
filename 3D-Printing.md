@@ -27,5 +27,5 @@ The only difference is that for the following files (Tree) Support was enabled:
 ## Tips
 
 If everything is correct, nearly no post processing should be needed, except removal of support.
-As all lightsabers are hand work, it may be needed to sand some stuff to make sure everything fits.
-A pair of side cutters would be nice for this
+As all lightsabers are handmade, it may be needed to sand some stuff to make sure everything fits.
+A pair of side cutters would be nice for this.

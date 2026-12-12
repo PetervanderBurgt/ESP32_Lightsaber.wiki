@@ -79,8 +79,8 @@ The schematic and PCB layout were designed specifically for the ESP32 Lightsaber
 
 ## Assembly notes
 
-This will be described more in detail in the [Hilt Electrical](Hilt-Electrical) section.
-But for people who wnat to know what is smart:
+This will be described in more detail in the [Hilt Electrical](Hilt-Electrical) section.
+But a recommended approach:
 
 Before soldering, check the component markings and orientation against the schematic and PCB silkscreen.
 

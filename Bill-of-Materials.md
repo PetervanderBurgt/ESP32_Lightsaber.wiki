@@ -16,9 +16,14 @@
 | [5V boost converter 3A](https://nl.aliexpress.com/item/1005008051438437.html) | 1 | |
 | [TS-13 slide switch](https://nl.aliexpress.com/item/1005006060448283.html) | 1 | |
 | [TP4056 battery charger (with protection)](https://nl.aliexpress.com/item/1005004427739715.html) | 1 | |
-| [18650 battery (protected or unprotected, up to use of TP4056)](https://nl.aliexpress.com/item/1005008243319532.html) | 1 |  Using a protected battery may lead the TP4056 to never change the charging indicater to blue, due to voltage drop of internal bms|
+| [18650 battery (protected or unprotected, depending on the TP4056 used)](https://nl.aliexpress.com/item/1005008243319532.html) | 1 |  Using a protected battery may lead the TP4056 to never change the charging indicator to blue, due to voltage drop of the internal BMS|
 | [18650 battery holder](https://nl.aliexpress.com/item/1005008815075521.html) | 1 | |
 | [Custom PCB](https://jlcpcb.com/) | 1 | See [Custom PCB](Custom-PCB) |
+| M2x20 Bolt (Round head) | 4 | |
+| M2 Nut | 4 | |
+| M3x8 Bolt (Round head) | 1 | |
+| M2 Nut | 1 | |
+| Electrical tape | - | |
 | Wire | - | |
 
 ## Blade

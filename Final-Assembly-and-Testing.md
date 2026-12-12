@@ -3,8 +3,8 @@
 ## Connect blade and hilt
 
 1. Carefully insert the blade into the hilt, making sure it is fully seated and properly aligned.
-2. Tighten the back screw to secure the blade in place. Do not overtighten.
-3. Screw the top hilt topper onto the hilt until it is securely attached.
+2. Tighten the back bolt to secure the blade in place. Do not overtighten.
+3. Screw the Top Sleeve Top onto the hilt until it is securely attached.
 4. Check that the blade is firmly installed and that all parts are properly secured.
 
 ![Final_assembly](Media/Final_Assembly/Final_assembly.jpeg)
@@ -23,9 +23,10 @@ After assembly, power on the saber and go through the following checks:
 - [ ] Clash sound triggers when the blade is struck.
 
 ### Effects and settings
-- [ ] Color can be switched through the menu or on the web configuration page.
+- [ ] Colour can be switched through the menu or on the web configuration page.
 - [ ] Blaster effect works.
 - [ ] Lockup effect works.
+- [ ] Tipmelt effect works.
 - [ ] Calibration check completed successfully.
 - [ ] Configuration menu is accessible and working.
 - [ ] Web configuration page is reachable.

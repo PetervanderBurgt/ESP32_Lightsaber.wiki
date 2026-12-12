@@ -69,7 +69,7 @@ The settings page is stored in the ESP32's LittleFS filesystem. Uploading the fi
 
 **Note:** This is a software/filesystem issue and is not related to the PCB wiring.
 
-## Weird behavior at startup
+## Unexpected behaviour at startup
 
 Unexpected behaviour immediately after switching on the lightsaber is often related to the power supply, initialization sequence or connected hardware.
 

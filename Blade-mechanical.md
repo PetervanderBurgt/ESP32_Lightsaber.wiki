@@ -15,6 +15,7 @@ This page covers the mechanical assembly of the blade: putting the LED strips in
 | Clear foil | Wraps and holds the diffusion tube |
 | Acrylic tube, transparent, 1000 x 25 x 2 mm | Outer blade |
 | Blade stopper top (3D printed) | Closes the tip of the blade |
+| Blade stopper bottom (3D printed) | Closes the bottom of the blade |
 
 See [3D Printing](3D-Printing) for the printed parts.
 
@@ -125,7 +126,6 @@ The diffusion tube supports the strips, keeps them in position and softens the l
 1. Check that it fits the tube.
 2. Make sure the wiring and connector are positioned correctly and no wires are trapped.
 3. Fit it carefully and check that it sits securely and the connector remains accessible.
-4. Fit it evenly and securely.
    1. A bit of hot glue can help keep it there.
    
 ![glue-bottom](Media/Blade/Mechanical/glue-bottom.jpeg)
@@ -134,7 +134,6 @@ The diffusion tube supports the strips, keeps them in position and softens the l
 
 - Do not use excessive force on the acrylic tube.
 - Keep the wiring free from mechanical stress.
-- Only use adhesive if the stopper design requires it and it is compatible with the materials.
 
 ## 6. Final mechanical inspection
 

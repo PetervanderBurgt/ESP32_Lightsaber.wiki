@@ -9,7 +9,7 @@ This page explains how to prepare the SD card and load the sound files for the D
 ## What you need
 
 - An **original** DFPlayer Mini (clones do not work)
-- A micro SD card (the DFPlayer Mini supports FAT16/FAT32 cards up to 32 GB)
+- A micro SD card (the DFPlayer Mini supports FAT32 cards up to 32 GB)
 - A computer with an SD card reader
 - The default sound and config files from the [`DF_Player_mini_sounds`](https://github.com/PetervanderBurgt/ESP32_Lightsaber/tree/main/DF_Player_mini_sounds) folder
 - One or more sound font folders
@@ -20,15 +20,15 @@ Each sound font must be in its own folder. A sound font uses sound files for the
 
 | Category | Purpose |
 | -------- | ------- |
-| `boot` | Boot sound |
-| `poweron` | Ignition |
-| `poweroff` | Extinguish |
-| `hum` | Idle hum |
-| `swing` | Swing (up to 8 sounds) |
-| `clash` | Clash (up to 8 sounds) |
-| `blaster` | Blaster (up to 4 sounds) |
-| `lockup` | Lockup |
-| `font id` | Announces the sound font |
+| `boot` | Boot sound (1 sound) |
+| `poweron` | Ignition (4 sounds) |
+| `poweroff` | Extinguish (2 sounds) |
+| `hum` | Idle hum (1 sound) |
+| `swing` | Swing (8 sounds) |
+| `clash` | Clash (8 sounds) |
+| `blaster` | Blaster (4 sounds) |
+| `lockup` | Lockup (1 sound) |
+| `font id` | Announces the sound font (1 sound) |
 
 Keep the file names and numbering that come with the sound font. If you are creating your own, use a known-working sound font as a template.
 
@@ -43,7 +43,7 @@ No specific MP3 bitrate, sample rate or channel settings are documented here. If
 Create a working folder and add:
 
 1. **Config sounds**: the `config-sounds` folder from the default package. Used for the configuration menu.
-2. **Sound fonts**: each in its own folder, as many as you want.
+2. **Sound fonts**: each in its own folder, up to 18 fonts.
 
 ```text
 SD-card-preparation/

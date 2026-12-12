@@ -17,8 +17,6 @@ Most components are installed directly onto the PCB. The only additional wiring 
 
 The recommended approach is to assemble and test the power circuit first. Once the power supply has been verified, the remaining modules can be installed.
 
-<!-- TODO: photo of completed hilt PCB -->
-
 ## Materials and tools
 
 **Components**
@@ -63,8 +61,7 @@ The top and bottom of the PCB respectively:
 
 ![pcb-top](Media/Hilt/Electrical/pcb-top.jpeg) ![pcb-bottom](Media/Hilt/Electrical/pcb-bottom.jpeg)
 
-
-The top and bottom of the PCB competed respectively:
+The top and bottom of the PCB completed respectively:
 
 ![pcb-top-completed](Media/Hilt/Electrical/pcb-top-completed.jpeg) ![pcb-bottom-completed](Media/Hilt/Electrical/pcb-bottom-completed.jpeg)
 
@@ -93,7 +90,7 @@ Prepare the following modules:
 2. Insert the headers into the module.
 3. Make sure the headers are straight and properly aligned.
 4. Solder the headers to the module.
-6. Inspect the solder joints for bridges or incomplete connections.
+5. Inspect the solder joints for bridges or incomplete connections.
 
 **Important**
 
@@ -105,7 +102,7 @@ Prepare the following modules:
 
 The power circuit consists of the battery holder, charging module, power switch and 5V boost converter.
 
-The charging module connects directly to the 18650 battery. The battery also supplies the boost converter through the power switch.
+The charging module connects directly to the 18650 battery. The battery also supplies the boost converter through the power switch and the protection of the TP4056.
 
 The boost converter provides the regulated 5V supply used by the ESP32, DFPlayer Mini and blade LEDs.
 
@@ -114,8 +111,8 @@ The boost converter provides the regulated 5V supply used by the ESP32, DFPlayer
 ### 3.1 Install the battery holder
 
 1. Identify the positive (+) and negative (-) wires of the battery holder.
-2. Make sure you cut the batteryholder wires short, but not too short as you want to have some room to move the batteryholder out of the way if you need to upload code to the esp32.
-   1. cutting them to about 15mm and stripping about 3mm should be good.
+2. Make sure you cut the battery holder wires short, but not too short as you want to have some room to move the battery holder out of the way if you need to upload code to the ESP32.
+   1. Cutting them to about 15mm and stripping about 3mm should be good.
 3. Solder the wires to their designated PCB connections.
 4. Inspect both solder joints.
 5. Use a multimeter to verify the polarity.
@@ -272,7 +269,7 @@ The DFPlayer Mini handles sound playback.
 
 ### Connect the speaker
 
-The speaker is connected directly to the DFPlayer Mini.
+The speaker is connected directly to the DFPlayer Mini through traces in the PCB.
 
 1. Identify the speaker terminals.
 2. Cut two wires to the required length.
@@ -348,22 +345,6 @@ Before connecting the blade and completing the hilt assembly, inspect the entire
 - [ ] Data connection verified.
 - [ ] No short between +5V and GND.
 
-## 11. Full system test
-
-Once all components have passed their individual tests, perform a complete system test.
-
-1. Disconnect USB programming power if it is no longer needed.
-2. Insert the battery and turn on the hilt.
-3. Verify that the ESP32 boots correctly.
-4. Check that the MPU6050 provides movement data.
-5. Test both buttons.
-6. Test sound playback.
-7. Connect the completed blade.
-8. Test the blade illumination.
-9. Test the blade on/off animation.
-10. Test sound and movement effects together.
-11. Check for unexpected resets, flickering or unstable behaviour.
-12. Monitor the power supply and components for excessive heat.
 
 **Important**
 

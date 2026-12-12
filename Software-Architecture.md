@@ -50,7 +50,7 @@ flowchart LR
 - All tasks currently run at priority 1. The earlier priority values are left as comments next to each definition.
 - The task loops use `vTaskDelayUntil`, so they run at a fixed rate.
 - `setup()` reads the saved settings first, then starts the tasks in this order: buttons, MPU, LEDs, DFPlayer, with a short delay between each.
-- Everything except the web task is pinned to core 1. The Wi-Fi task is pinned to core 0, next to the Wi-Fi stack, so it does not disturb the real-time tasks.
+- Everything except the web task is pinned to core 1. The Web task is pinned to core 0, next to the Wi-Fi stack, so it does not disturb the real-time tasks.
 - The web task is created and deleted on demand, not at startup.
 - Every task is a class with a static `runTask()` that FreeRTOS calls. It casts the parameter back to the object and calls the instance's task loop. Use this pattern when you add a new task.
 

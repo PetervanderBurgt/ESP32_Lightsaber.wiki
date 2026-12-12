@@ -11,7 +11,7 @@
 | Swing Detection             | Detects saber movements and plays corresponding swing sounds                                        |
 | Blaster Block               | Triggers a blaster deflection effect through button interaction                                     |
 | Lockup Effect               | Activates a continuous blade lockup effect with synchronized audio and visuals                      |
-| Tip-Melt Effect             | Produces a melting blade-tip effect through clash and button interactions                           |
+| Tip-Melt Effect             | Produces a melting blade-tip effect through button interactions                                     |
 | Flash on Clash              | Produces a bright blade flash when an impact is detected                                            |
 | Motion Detection            | Uses an MPU6050 accelerometer and gyroscope for swing and clash detection                           |
 | Soundfont Support           | Supports multiple soundfonts with ignition, shutdown, hum, swing, clash, lockup, and blaster sounds |
@@ -58,7 +58,7 @@ Optional (will make it easier)
 
 - Original estimated cost: about EUR 67
 - Current estimated cost: about EUR 120 (see [Bill of Materials](Bill-of-Materials))
-- Estimated build time: Depending on the skill 4 to 8 hours.
+- Estimated build time: Depending on skill level; 4 to 8 hours.
 
 ## Safety
 

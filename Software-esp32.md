@@ -79,14 +79,12 @@ For the first upload you can leave the offsets at their defaults. Once the MPU60
 ### A4. Upload the code
 
 1. Connect the ESP32 with a USB data cable.
-2. Under **Tools → Board** select your board. The **ESP32 Dev Module** works for ESP32-WROOM-32 boards.
+2. Under **Tools → Board** select your board. The **WEMOS D1 MINI ESP32** works for the ESP32 board used in the images on this wiki.
 3. Under **Tools → Port** select the serial port of the ESP32.
 4. Under **Tools → Partition Scheme** choose a scheme that includes a SPIFFS/LittleFS data partition. The default scheme does. Do not choose one with "No FS", otherwise the web page cannot be stored.
 5. Close any open Serial Monitor.
 6. Click **Upload**.
 7. When you see `Connecting...`, hold the **BOOT** button if the upload does not start by itself.
-
-<!-- CHECK: board name and settings the author used (e.g. WEMOS D1 MINI ESP32), and whether the default partition scheme is large enough for the sketch. -->
 
 ### A5. Upload the web page (LittleFS)
 
@@ -114,8 +112,6 @@ If these steps have changed, follow the plugin's own README.
 
 You only need to repeat this step when the web page changes.
 
-<!-- CHECK: confirm that SaberWeb.html is in a `data` folder inside ESP32_Lightsaber_tasks in the repository. -->
-
 Continue with [Check that it works](#check-that-it-works).
 
 ## Option B: flash the precompiled firmware
@@ -141,7 +137,7 @@ The merged binary is flashed at address `0x0` and contains the bootloader, parti
 
 Always check the release notes in case a release uses a different layout.
 
-<!-- CHECK: does the merged binary include the LittleFS web page? If not, add a littlefs.bin to the release and document its flash offset here. -->
+<!-- TODO: does the merged binary include the LittleFS web page? If not, add a littlefs.bin to the release and document its flash offset here. -->
 
 > **Settings web page:** the merged binary contains the firmware only. Unless the release notes say otherwise, the settings web page lives in LittleFS and needs a separate upload, which is described in [A5](#a5-upload-the-web-page-littlefs). That step needs the Arduino IDE, the board package and the LittleFS plugin from Option A.
 

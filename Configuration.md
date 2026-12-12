@@ -21,7 +21,6 @@ Both change the same settings and store them in the saber's memory, so they are 
 | [Blast colour](#colours) | 21 colours | Sky blue | Yes | Yes |
 | [User colours 1 to 3](#user-colours) | Any colour | See below | No | Yes |
 
-
 The defaults apply until you change and save a setting for the first time.
 
 ### Sound font
@@ -146,8 +145,6 @@ The network name and password are set in `SaberWeb.cpp` (`ssid` and `password`).
 The new settings are applied immediately and stored in the saber's memory, and the volume is sent to the sound player. You do not have to leave the web config for this.
 
 For a user colour you can pick a colour on the page, or type a hex value (such as `FF8800`) in the hex field. A filled-in hex field takes priority over the colour picker. Enter the hex value **without** the `#` sign.
-
-<!-- CHECK: confirm the field layout and hints on SaberWeb.html. -->
 
 The firmware does not check the values you submit, so stay within the ranges in the [settings table](#settings).
 

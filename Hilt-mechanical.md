@@ -22,7 +22,8 @@ See [3D Printing](3D-Printing).
 | Blade Stopper Bottom       |
 | 4 x M2x20 bolts            |
 | 1 x M3x8 bolt              |
-
+| 4 x M2 nuts                |
+| 1 x M3 nut                 |
 
 ## 1. Prepare the bottom half of the hilt
 
@@ -48,7 +49,7 @@ The two buttons are installed in the top half of the hilt.
     1. This can be done by using both thumbs to turn the button.
 4. Make sure the buttons are correctly oriented and sit properly in the enclosure.
 5. **Do not forget to add a piece of tape to secure the buttons in place.**
-    1. This is to make sure that the dfplayer mini does not accidentally short against the button housing.
+    1. This is to make sure that the DFPlayer Mini does not accidentally short against the button housing.
 6. Check that both buttons can be pressed without getting stuck.
 
 Make sure the button wires remain accessible for connecting them to the PCB.
@@ -65,7 +66,7 @@ With the nuts and buttons installed, the PCB can be mounted inside the hilt.
 1. Take the completed PCB from the electrical assembly.
 2. Carefully position it inside the hilt.
 3. Make sure the PCB is aligned with its mounting points.
-4. Connect the button wires to their corresponding connectors on the PCB.
+4. Connect the button wires to their corresponding connectors attached to the wires on the PCB.
 5. Check that all wires are properly connected and do not interfere with the mounting points.
 6. Make sure that no wires are trapped between the PCB and the enclosure.
 
@@ -88,11 +89,11 @@ Once everything is installed and connected, the two halves of the hilt can be jo
 1. Align the top and bottom halves of the hilt.
 2. Carefully bring the two halves together.
 3. Check that no wires are trapped between the halves.
-4. Align the screw holes with the nuts installed earlier.
-5. Insert the screws and tighten them to secure the enclosure.
-    1. This should be M2x20 Screws.
+4. Align the bolt holes with the nuts installed earlier.
+5. Insert the bolts and tighten them to secure the enclosure.
+    1. These should be M2x20 bolts.
 
-Do not overtighten the screws, as this could damage the printed parts or the threads.
+Do not overtighten the bolts, as this could damage the printed parts or the threads.
 
 Before continuing, check that:
 - The two halves fit together properly.
@@ -111,11 +112,11 @@ The final step is to install the outer sleeves.
 
 1. Identify the top and bottom sleeves.
 2. Slide the bottom sleeve into its designated position and twist it on.
-3. Slide the bottom top sleeve into its designated position.
-3. Slide the top top sleeve into its designated position and twist it on.
-4. Make sure both sleeves are correctly aligned and fully seated.
-5. Check that the sleeves do not interfere with the buttons or other external components.
-6. Insert the M3x8 bolt on the backside of the hilt.
+3. Slide the Top Sleeve Bottom into its designated position.
+4. Slide the Top Sleeve Top into its designated position and twist it on.
+5. Make sure all three sleeves are correctly aligned and fully seated.
+6. Check that the sleeves do not interfere with the buttons or other external components.
+7. Insert the M3x8 bolt on the backside of the hilt.
 
 The hilt is now assembled!
 
@@ -135,7 +136,7 @@ Before connecting the blade, perform a final inspection.
 - [ ] PCB mounted correctly.
 - [ ] Both button wires connected.
 - [ ] No wires trapped or pinched.
-- [ ] Top and bottom halves secured with screws.
+- [ ] Top and bottom halves secured with bolts.
 - [ ] Top sleeve installed.
 - [ ] Bottom sleeve installed.
 - [ ] Buttons can be pressed freely.

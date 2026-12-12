@@ -23,8 +23,6 @@ The MPU6050 motion sensor measures acceleration and rotation. Every individual s
 2. Go to **File → Examples → MPU6050 → IMU_Zero**.
 3. Select your board and port, then upload the example to the ESP32.
 
-<!-- CHECK: confirm the example name and menu path in the Electronic Cats MPU6050 library 1.4.3. -->
-
 ## 2. Position the sensor
 
 1. Place the sensor **flat and level**, with the chip facing up, on a stable surface.
